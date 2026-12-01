@@ -184,7 +184,8 @@
           actions: "Enlaces de esta clase",
           objectives: "Objetivos de aprendizaje", objectivesLead: "Al final de la sesión, las familias podrán:",
           secFeatured: "⭐ Destacado", secAie: "Materiales de ALL In Education", secMore: "Recursos adicionales",
-          secOther: "Otros recursos", secOtherLead: "Disponibles solo en inglés."
+          secOther: "Otros recursos", secOtherLead: "Disponibles solo en inglés.",
+          allRes: "Ver todos los materiales y recursos →"
         },
         classNote: "Entre a clase con el enlace personal de Zoom de su correo de bienvenida. Es el mismo para todas las clases; por favor, no lo comparta.",
         holidayNote: "No hay clase este día.",
@@ -512,7 +513,8 @@
           actions: "Links for this class",
           objectives: "Learning objectives", objectivesLead: "By the end of the session, families will be able to:",
           secFeatured: "⭐ Featured", secAie: "ALL In Education materials", secMore: "Additional resources",
-          secOther: "Other resources", secOtherLead: "Available in English only."
+          secOther: "Other resources", secOtherLead: "Available in English only.",
+          allRes: "See all materials and resources →"
         },
         classNote: "Join class with the personal Zoom link in your welcome email. It’s the same for every class; please don’t share it.",
         holidayNote: "There is no class this day.",
