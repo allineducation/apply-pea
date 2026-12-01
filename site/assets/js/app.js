@@ -7,8 +7,8 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.24.1";
-  var UPDATED = "2026-11-18";
+  var VERSION = "0.24.2";
+  var UPDATED = "2026-12-01";
   var F = window.PEA_FACTS, T = window.T;
   var AZ = -7 * 3600 * 1000;                       /* Arizona: UTC-7, no DST */
   var LS_LANG = "aie_lang";
@@ -452,7 +452,9 @@
         var inner = '<span aria-hidden="true">' + a[2] + "</span><span>" + esc(a[1]) + "</span>";
         return a[0] ? ext(a[0], inner, "btn btn-secondary btn-sm")
           : '<span class="btn btn-secondary btn-sm is-off" aria-disabled="true">' + inner + '<span class="soon">' + esc(a[3]) + "</span></span>";
-      }).join("") + "</div>";
+      }).join("") + "</div>" +
+        /* v0.24.2 (Danny Hernández, 2026-12-01): every class card ends with a link to Materiales y recursos */
+        '<p class="det-all"><a href="#recursos">' + esc(D.allRes) + "</a></p>";
     }
     b += '<button type="button" class="btn btn-secondary btn-sm det-cal" data-ics="' + esc(e._c + ":" + e.code) + '"><span aria-hidden="true">📅</span><span>' + esc(D.addCal) + "</span></button>";
     return '<div class="det' + (foot ? " has-actions" : "") + '">' + secs +
