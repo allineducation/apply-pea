@@ -370,6 +370,161 @@ window.PEA_RESOURCES = {
         }
       ]
     },
+    "MPIP1": {
+      "materials": [
+        {
+          "type": "handout",
+          "title_es": "Mi propio camino de liderazgo: lo que aprendí, los tres pilares, caminos de liderazgo y mi primer paso",
+          "es": "https://drive.google.com/file/d/1huXPlxQdxD6Br3euRdUrwAX3vtKcy9a8/view?usp=drivesdk"
+        },
+        {
+          "type": "handout",
+          "title_es": "Mi aprendizaje continúa: GED, inglés, estudios universitarios, certificaciones, estudios del extranjero y programas en Arizona",
+          "es": "https://drive.google.com/file/d/1LGADapnuBd1Q166byM5XVv2zcjMLX5Bo/view?usp=drivesdk"
+        },
+        {
+          "type": "handout",
+          "title_es": "Aprender inglés u obtener su diploma de equivalencia (GED)",
+          "es": "https://drive.google.com/file/d/13PjBTNhY-9uSQ2fuR5NttX_wF3Ge2Jgl/view?usp=drivesdk"
+        },
+        {
+          "type": "handout",
+          "title_es": "Usar los estudios que hizo en otro país",
+          "es": "https://drive.google.com/file/d/1lbrR7d3ybt0CuJnH-lQ3uW24ZFSeFYBK/view?usp=drivesdk"
+        }
+      ],
+      "resources": [
+        {
+          "title_es": "Clases de inglés y preparación para el GED",
+          "title_en": "English classes and GED preparation",
+          "topic": "opportunities",
+          "whole": true,
+          "items": [
+            {
+              "type": "resource",
+              "title_en": "Adult Education and English Classes by County (Arizona Department of Education)",
+              "en": "https://www.azed.gov/adultedservices/Adult-Education-Programs"
+            },
+            {
+              "type": "resource",
+              "title_es": "Inglés y preparación para el GED en Phoenix (Friendly House, ficha en 211 Arizona); inscripción en español: 602-416-7210",
+              "title_en": "Adult Education and Workforce Development, Phoenix (Friendly House); enrollment: 602-416-7210, enroll@friendlyhouse.org",
+              "es": "https://search.211arizona.org/es/search/265c1e77-44b6-5ba5-8c14-a3653a55fcea",
+              "en": "https://friendlyhouse.org/adult-education-and-workforce-development/"
+            },
+            {
+              "type": "resource",
+              "title_en": "Adult Education: GED prep, English and career readiness, Phoenix area; classes taught in English (Rio Salado College)",
+              "en": "https://www.riosalado.edu/start-rio/adult-education"
+            },
+            {
+              "type": "resource",
+              "title_es": "Clases de preparación para el GED en español, sur de Arizona (Literacy Connects)",
+              "title_en": "GED preparation classes in English, Southern Arizona (Literacy Connects)",
+              "es": "https://literacyconnects.org/ged-en-espanol/",
+              "en": "https://literacyconnects.org/ged-in-english/"
+            },
+            {
+              "type": "resource",
+              "title_en": "English Language Acquisition for Adults, online and in person, Pima County, ages 18+ (Literacy Connects)",
+              "en": "https://literacyconnects.org/english-language-acquisition-for-adults/"
+            },
+            {
+              "type": "resource",
+              "title_es": "Clases gratis de inglés (ESOL) y preparación para el GED, Tucson y condado de Pima (Pima Community College, ABECC; sitio en inglés)",
+              "title_en": "Free English (ESOL) and GED preparation classes, Tucson and Pima County (Pima Community College, ABECC)",
+              "any": "https://www.pima.edu/academics-programs/degrees-certificates/abecc/index.html",
+              "langs": [
+                "en"
+              ]
+            },
+            {
+              "type": "resource",
+              "title_es": "Educación para adultos: preparación gratis para el GED y clases de inglés en Yuma y San Luis (Arizona Western College; sitio en inglés)",
+              "title_en": "Adult Education: free GED preparation and English classes in Yuma and San Luis (Arizona Western College)",
+              "any": "https://www.azwestern.edu/workforce-ed/adult-ed",
+              "langs": [
+                "en"
+              ]
+            },
+            {
+              "type": "resource",
+              "title_es": "USA Learns: clases de inglés y de ciudadanía gratis en línea, en el teléfono o la computadora (las instrucciones se pueden ver en español)",
+              "title_en": "USA Learns: free online English and U.S. citizenship classes, on a phone or computer",
+              "any": "https://www.usalearns.org/",
+              "langs": [
+                "es",
+                "en"
+              ]
+            }
+          ]
+        },
+        {
+          "title_es": "Información oficial para obtener el GED",
+          "title_en": "Official information on earning the GED",
+          "topic": "opportunities",
+          "whole": true,
+          "items": [
+            {
+              "type": "resource",
+              "title_es": "Requisitos del GED en Arizona: elegibilidad, inscripción y reglas del estado (GED Testing Service)",
+              "title_en": "Arizona GED Requirements: eligibility, registration and state policies (GED Testing Service)",
+              "es": "https://www.ged.com/es/policies/arizona.html",
+              "en": "https://www.ged.com/policies/arizona.html"
+            },
+            {
+              "type": "resource",
+              "title_es": "Diploma de equivalencia de preparatoria: los caminos de Arizona y sus requisitos; desde el 1 de octubre de 2026 el GED pide identificación del gobierno de EE. UU. (Departamento de Educación de Arizona; sitio en inglés)",
+              "title_en": "High School Equivalency: Arizona's pathways and requirements; since October 1, 2026 the GED requires U.S. government-issued ID (Arizona Department of Education)",
+              "any": "https://www.azed.gov/adultedservices/high-school-equivalency/services",
+              "langs": [
+                "en"
+              ]
+            }
+          ]
+        },
+        {
+          "title_es": "Evaluación de estudios y créditos de otro país",
+          "title_en": "Evaluating studies and credits from another country",
+          "topic": "opportunities",
+          "whole": true,
+          "items": [
+            {
+              "type": "resource",
+              "title_es": "Estudios de otro país: documentos y evaluación que piden los Maricopa Community Colleges; la evaluación no garantiza créditos (sitio en inglés)",
+              "title_en": "Studies from another country: documents and evaluation Maricopa Community Colleges require; an evaluation does not guarantee credit",
+              "any": "https://www.maricopa.edu/become-student/international-admissions/required-documents",
+              "langs": [
+                "en"
+              ]
+            },
+            {
+              "type": "resource",
+              "title_es": "NACES: directorio de agencias que evalúan estudios hechos en otro país; NACES no hace evaluaciones (sitio en inglés)",
+              "title_en": "NACES: directory of agencies that evaluate studies from another country; NACES does not do evaluations itself",
+              "any": "https://naces.org/members/",
+              "langs": [
+                "en"
+              ]
+            },
+            {
+              "type": "resource",
+              "title_es": "Evaluación de estudios hechos fuera de EE. UU. (Educational Credential Evaluators, ECE); antes de pagar, pregunte si la institución la acepta",
+              "title_en": "Credential Evaluations for Applicants (Educational Credential Evaluators, ECE); before paying, ask whether the school, employer or board accepts it",
+              "es": "https://es.ece.org/ECE/Applicants",
+              "en": "https://www.ece.org/ECE/Applicants"
+            },
+            {
+              "type": "resource",
+              "title_es": "Evaluación de credenciales y traducción de documentos (International Education Evaluations, IEE); antes de pagar, pregunte si la institución la acepta",
+              "title_en": "Credential evaluation and document translation (International Education Evaluations, IEE); before paying, ask whether the school, employer or board accepts it",
+              "es": "https://myiee.org/es",
+              "en": "https://myiee.org/"
+            }
+          ]
+        }
+      ]
+    },
     "MOPHS": {
       "materials": [
         {
@@ -1975,7 +2130,75 @@ window.PEA_RESOURCES = {
       "presentation_en": "https://canva.link/es58z5vcbmuowlg"
     }
   },
-  "community": []
+  "community": [
+    {
+      "topic": "family",
+      "type": "resource",
+      "title_es": "Recursos bilingües para familias: lectura, crecer con dos idiomas y apoyar a los estudiantes en casa y en la escuela (Colorín Colorado; español e inglés)",
+      "title_en": "Bilingual Family Resources: literacy, multilingual learning and supporting students at home and at school (Colorín Colorado; English and Spanish)",
+      "any": "https://www.colorincolorado.org/color%C3%ADn-colorado-bilingual-family-resources-english-and-spanish",
+      "langs": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "topic": "literacy",
+      "type": "resource",
+      "title_es": "Growing Readers: hojas de consejos cortas para apoyar la lectura y la escritura en casa (Reading Rockets; español e inglés)",
+      "title_en": "Growing Readers: short family tip sheets to support reading and writing at home (Reading Rockets; English and Spanish)",
+      "any": "https://www.readingrockets.org/literacy-home/literacy-tips-activities/growing-readers",
+      "langs": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "topic": "sped",
+      "type": "resource",
+      "title_es": "Diferencias en la manera de pensar y aprender, incluido el TDAH: biblioteca de temas para entender a su hijo o hija y buscar apoyo (Understood)",
+      "title_en": "Learning and thinking differences, including ADHD: topic library to understand your child and explore support (Understood)",
+      "es": "https://www.understood.org/es-mx/topics"
+    },
+    {
+      "topic": "family",
+      "type": "resource",
+      "title_es": "Estándares nacionales para la colaboración entre familias y escuelas: cómo la escuela da la bienvenida, se comunica y colabora con las familias; materiales para imprimir en español (National PTA)",
+      "title_en": "National Standards for Family-School Partnerships: how schools welcome, communicate and collaborate with families; printable materials in English and Spanish (National PTA)",
+      "any": "https://www.pta.org/home/run-your-pta/family-school-partnerships",
+      "langs": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "topic": "schools",
+      "type": "resource",
+      "title_es": "Guías para padres para el éxito escolar: lo que se espera en lectura y matemáticas en cada grado, actividades para la casa y preguntas para el maestro; en español e inglés (National PTA)",
+      "title_en": "Parents' Guides to Student Success: reading and math expectations by grade, activities for home and questions for teachers; in English and Spanish (National PTA)",
+      "any": "https://www.pta.org/home/family-resources/parents-guides-to-student-success",
+      "langs": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "topic": "schools",
+      "type": "resource",
+      "title_es": "Ruta al Futuro: lo que se espera que su hijo o hija aprenda en cada grado, actividades para la casa y cómo prepararse para hablar con la escuela (Learning Heroes)",
+      "title_en": "Readiness Roadmap: grade-level expectations, activities for home and preparing for conversations with the school (Learning Heroes)",
+      "es": "https://bealearninghero.org/es/readiness-roadmap/",
+      "en": "https://bealearninghero.org/readiness-roadmap/"
+    },
+    {
+      "topic": "digital",
+      "type": "resource",
+      "title_es": "Tecnología en familia: materiales para hablar del uso de la tecnología, la ciudadanía digital y el bienestar digital (Common Sense Education)",
+      "title_en": "Technology at home: family materials on technology use, digital citizenship and digital well-being (Common Sense Education)",
+      "es": "https://www.commonsense.org/education/spanish-resources",
+      "en": "https://www.commonsense.org/education/family-resources"
+    }
+  ]
 };
 
 (function (F, R) {
