@@ -1,6 +1,6 @@
-# Adding resources and session materials — runbook v1.0
+# Adding resources and session materials — runbook v1.1
 
-**For:** the PEA team (internal). **Owner:** Danny Hernández. **Updated:** 2026-11-17.
+**For:** the PEA team (internal). **Owner:** Danny Hernández. **Updated:** 2026-12-09 (v1.1: assistant quick-start in §8).
 **Master copy:** this file in the repo. A Google Doc copy lives in Drive › PEA; if the two differ, this file wins.
 
 Since v0.24.0, **Airtable · PEA Resource List** is the only place where materials and resources are added or changed. The site shows a row only after three things happen: the row is **Published**, the sync runs, and its pull request is merged. Never add links in `facts.js` or `resources.js`.
@@ -184,6 +184,37 @@ Claude:
 2. checks for duplicates
 3. writes the rows as **To review** (or fills the CSV and runs the validator)
 4. reports what needs your review before anything is Published
+
+### Assistant quick-start (v1.1, 2026-12-09)
+
+For Claude or any assistant asked to add a resource. Field IDs, exact class and topic names, and the full rules are in the [spec](../specs/resource-record.v1.json) (`fields`, `class_choices`, `dedupe`, `rules`, `never`, `procedures`). Do not copy them anywhere else.
+
+1. **Confirm the ask first.**
+   - Restate the request in one line and name what is unclear, then wait for Danny's go-ahead (skip this only when he says *just go*).
+   - Common unclear points:
+     - which classes
+     - placement: card, group or ⭐ Destacado
+     - one cohort or all
+     - whether grades or eligibility belong in the title
+2. **Check for duplicates.**
+   - Search Airtable → Resources in **all statuses** by the site's domain *and* by the organization name.
+   - Search is fuzzy: a name like "Learn To Be" matches many unrelated rows, so also search the domain as one word, e.g. `learntobe`.
+   - Compare links after normalizing them (spec `dedupe`), and also search `site/assets/js/resources.js`.
+   - If the link already exists, extend that row. Never add a second one.
+3. **Open and check the page** (§1, A1–A4 and Q1–Q6).
+   - If the page can't be opened from your environment, say so. Write the unchecked items in **Notes (Internal)**.
+   - Never guess grades, eligibility, figures or languages.
+4. **Write the row through the Airtable API, using field IDs.**
+   - **Status = To review.** Danny publishes.
+   - Select fields take the option name. **Groups** takes Groups record IDs.
+   - Never create a new select choice.
+   - Put 📝 at the start of sign-up or form titles and 📄 at the start of flyer or file titles (as on the AZURA tutoring rows).
+5. **Read the row back** by its record ID and confirm every field.
+6. **Report to Danny:**
+   - the record ID and the fields written
+   - the checks still open
+   - the publish steps (§6)
+7. **No commit is needed** for a resource. Change code only for a new topic, class or cohort, and run `node maintenance/scripts/check-parity.js` before pushing.
 
 ## Files
 
