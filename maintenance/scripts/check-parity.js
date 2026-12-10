@@ -174,7 +174,7 @@ if (SUGGEST && !/^https:\/\/airtable\.com\//.test(SUGGEST)) problems.push("links
   if (/empower|empodera/i.test(text)) problems.push("form spec: empower/empoderar");
   if (/docente/i.test(text)) problems.push("form spec: docentes → maestros");
   const topicField = (SPEC.fields || []).find(f => f.key === "topic");
-  const mains = Object.keys(TOPICS).filter(k => !TOPICS[k].parent).sort();
+  const mains = Object.keys(TOPICS).filter(k => !TOPICS[k].parent && !TOPICS[k].source).sort();   /* a topic with its own source (leadership, v0.25.0) takes no suggestions */
   const keys = topicField ? topicField.choices.map(c => c.topic_key).filter(Boolean).sort() : [];
   if (JSON.stringify(keys) !== JSON.stringify(mains)) problems.push(`form spec: Topic choices must be the site's main topics (${mains.join(", ")})`);
   if (topicField) topicField.choices.filter(c => c.topic_key).forEach(c => {
@@ -206,7 +206,8 @@ if (SUGGEST && !/^https:\/\/airtable\.com\//.test(SUGGEST)) problems.push("links
   });
   const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
   const topicChoices = (byKey.topic && byKey.topic.choices) || [];
-  if (!same(topicChoices.map(c => c.topic_key), Object.keys(TOPICS))) problems.push("resource spec: Topic choices must be every site topic");
+  const rowTopics = Object.keys(TOPICS).filter(k => !TOPICS[k].source);   /* leadership is filled from its own table (v0.25.0) */
+  if (!same(topicChoices.map(c => c.topic_key), rowTopics)) problems.push("resource spec: Topic choices must be every site topic except those with their own source");
   topicChoices.forEach(c => { if (TOPICS[c.topic_key] && TOPICS[c.topic_key].en !== c.value) problems.push(`resource spec: Topic "${c.value}" should read "${TOPICS[c.topic_key].en}"`); });
   const typeChoices = (byKey.material_type && byKey.material_type.choices) || [];
   typeChoices.forEach(c => { if (!TYPES[c.site_key] || TYPES[c.site_key].en !== c.value) problems.push(`resource spec: Material type "${c.value}" ≠ materialTypes.${c.site_key}`); });
@@ -217,6 +218,35 @@ if (SUGGEST && !/^https:\/\/airtable\.com\//.test(SUGGEST)) problems.push("links
   const text = JSON.stringify(RS).replace(/never 'empower' or any variant \(empoderar, empoderamiento\)/gi, "");
   if (/empower|empodera/i.test(text)) problems.push("resource spec: empower/empoderar");
   if (/docente/i.test(text.replace(/'maestros', not 'docentes'/g, ""))) problems.push("resource spec: docentes → maestros");
+}
+
+// Leadership opportunity spec (maintenance/specs/leadership-opportunity.v1.json, v0.25.0): table and public field IDs
+// must be the sync's, Type/Scope/Cycle choices its vocabulary, "Also list under topic" choices real site topics, and
+// the topic the cards live in must exist with source "opportunities".
+{
+  const LS = JSON.parse(require("fs").readFileSync(path.join(__dirname, "../specs/leadership-opportunity.v1.json"), "utf8"));
+  const SYNC = require(path.join(__dirname, "sync-resources.js"));
+  if (LS.meta.base_id !== SYNC.BASE || LS.meta.table_id !== SYNC.TABLES.opps) problems.push("leadership spec: base or table ID differs from sync-resources.js");
+  const pub = {}; (LS.fields || []).forEach(f => {
+    if (!/^fld[A-Za-z0-9]{14}$/.test(f.airtable_field_id || "")) problems.push(`leadership spec ${f.key}: bad Airtable field ID`);
+    if (f.public) pub[f.sync_key] = f.airtable_field_id;
+  });
+  Object.entries(SYNC.O).forEach(([k, id]) => { if (pub[k] !== id) problems.push(`leadership spec: public field "${k}" should be ${id}`); });
+  Object.keys(pub).forEach(k => { if (!SYNC.O[k]) problems.push(`leadership spec: "${k}" is marked public but the sync does not read it`); });
+  const choices = (k) => ((LS.fields || []).find(f => f.key === k) || {}).choices || [];
+  const sameSet = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+  if (!sameSet(choices("scope"), Object.keys(SYNC.OPP_SCOPE))) problems.push("leadership spec: Scope choices ≠ sync");
+  if (!sameSet(choices("type"), Object.keys(SYNC.OPP_TYPE))) problems.push("leadership spec: Type choices ≠ sync");
+  if (!sameSet(choices("cycle_status"), Object.keys(SYNC.OPP_CYCLE))) problems.push("leadership spec: Cycle status choices ≠ sync");
+  choices("also_list_under_topic").forEach(v => { if (!Object.values(TOPICS).some(t => t.en === v && !t.source)) problems.push(`leadership spec: "${v}" is not a site topic`); });
+  if (!Object.values(TOPICS).some(t => t.source === "opportunities" && !t.parent)) problems.push("facts.topics: needs a main topic with source \"opportunities\"");
+  Object.entries(TOPICS).forEach(([k, t]) => { if (t.source && t.source !== "opportunities") problems.push(`topic ${k}: unknown source "${t.source}"`); });
+  const text = JSON.stringify(LS).replace(/never 'empower' or any variant \(empoderar, empoderamiento\)/gi, "");
+  if (/empower|empodera/i.test(text)) problems.push("leadership spec: empower/empoderar");
+  (FACTS.leadershipOpportunities || []).forEach((o, i) => {
+    if (/empower|empodera/i.test(JSON.stringify(o))) problems.push(`leadershipOpportunities[${i}]: empower/empoderar`);
+    if (o.also && (!TOPICS[o.also] || TOPICS[o.also].source)) problems.push(`leadershipOpportunities[${i}]: unknown topic "${o.also}"`);
+  });
 }
 
 if (problems.length) { console.error("PARITY/VOCABULARY FAIL\n  " + problems.join("\n  ")); process.exit(1); }

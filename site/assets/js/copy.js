@@ -273,7 +273,8 @@
           ]}
         ],
         alumniH: "Después de PEA",
-        alumniText: "Su relación con PEA sigue después de la graduación. Pregúntenos por los grupos de enfoque, las oportunidades de liderazgo y cómo recibir esos avisos."
+        alumniText: "Su relación con PEA sigue después de la graduación. Pregúntenos por los grupos de enfoque, las oportunidades de liderazgo y cómo recibir esos avisos.",
+        alumniCta: "Ver oportunidades de liderazgo →"
       },
 
       faq: {
@@ -323,7 +324,23 @@
         addCta: "Sugerir un recurso",
         addNone: "¿Conoce un recurso que debería estar aquí?",
         weekCta: "Ver esta semana →",
-        calCta: "Ver el calendario →"
+        calCta: "Ver el calendario →",
+        opp: {
+          lead: "Programas de liderazgo, becas y talleres de otras organizaciones para exalumnos de PEA y sus familias, en Arizona y en todo el país. Verificamos cada dato en la página oficial del programa; confirme fechas y costos antes de solicitar.",
+          scopeH: { az: "Arizona", us: "Programas nacionales" },
+          scope: { az: "Arizona", us: "Nacional" },
+          scopeWords: { az: "arizona", us: "nacional national" },
+          nextH: "Próximo ciclo",
+          nextLead: "La fecha límite ya pasó o la próxima convocatoria todavía no se anuncia. Revise la página oficial o regístrese para recibir aviso.",
+          alsoH: "Talleres y oportunidades",
+          state: { open: "Abierta", soon: "Abre pronto", next: "Próximo ciclo" },
+          deadline: "Fecha límite", priority: "Fecha prioritaria", opens: "Abre el", dates: "Fechas", cost: "Costo",
+          who: "Para quién", lang: "Idioma", note: "Bueno saber",
+          langNames: { es: "Español", en: "Inglés" },
+          daysLeft: function (n) { return n <= 0 ? "¡Hoy es el último día!" : n === 1 ? "Queda 1 día" : "Quedan " + n + " días"; },
+          pastNote: "La fecha límite de este ciclo ya pasó.",
+          apply: "Solicitar", details: "Ver detalles", official: "Página oficial", notify: "Recibir aviso del próximo ciclo"
+        }
       },
 
       learn: {
@@ -602,7 +619,8 @@
           ]}
         ],
         alumniH: "After PEA",
-        alumniText: "Your connection with PEA continues after graduation. Ask us about focus groups, leadership opportunities, and how to hear about them."
+        alumniText: "Your connection with PEA continues after graduation. Ask us about focus groups, leadership opportunities, and how to hear about them.",
+        alumniCta: "See leadership opportunities →"
       },
 
       faq: {
@@ -652,7 +670,23 @@
         addCta: "Suggest a resource",
         addNone: "Know a resource that should be here?",
         weekCta: "See this week →",
-        calCta: "See the calendar →"
+        calCta: "See the calendar →",
+        opp: {
+          lead: "Leadership programs, fellowships and workshops from other organizations for PEA alumni and their families, in Arizona and across the country. We check every detail on the program's official page; confirm dates and costs before you apply.",
+          scopeH: { az: "Arizona", us: "National programs" },
+          scope: { az: "Arizona", us: "National" },
+          scopeWords: { az: "arizona", us: "nacional national" },
+          nextH: "Next cycle",
+          nextLead: "The deadline has passed or the next round has not been announced yet. Check the official page or sign up to hear when it opens.",
+          alsoH: "Workshops & opportunities",
+          state: { open: "Open", soon: "Opens soon", next: "Next cycle" },
+          deadline: "Deadline", priority: "Priority deadline", opens: "Opens", dates: "Dates", cost: "Cost",
+          who: "Who it's for", lang: "Language", note: "Good to know",
+          langNames: { es: "Spanish", en: "English" },
+          daysLeft: function (n) { return n <= 0 ? "Today is the last day!" : n === 1 ? "1 day left" : n + " days left"; },
+          pastNote: "This cycle's deadline has passed.",
+          apply: "Apply", details: "See details", official: "Official page", notify: "Get notified of the next cycle"
+        }
       },
 
       learn: {

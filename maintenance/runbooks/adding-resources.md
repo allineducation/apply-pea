@@ -216,6 +216,92 @@ For Claude or any assistant asked to add a resource. Field IDs, exact class and 
    - the publish steps (§6)
 7. **No commit is needed** for a resource. Change code only for a new topic, class or cohort, and run `node maintenance/scripts/check-parity.js` before pushing.
 
+## 9. Leadership opportunities (v0.25.0, 2026-12-10)
+
+Outside leadership programs, fellowships, candidate trainings and family workshops for PEA alumni live in their own table: **Airtable · PEA Resource List → Leadership Opportunities** (`tblLljFLPgWNMK8Tq`). They appear on Materiales y recursos → **Oportunidades de liderazgo / Leadership Opportunities** (`/liderazgo`, `/leadership`). The "Después de PEA" section of Información y ayuda (where the home card *Ya terminé PEA* goes) also links there.
+
+**One row per program cycle** (e.g. *Flinn-Brown 2027*). When a new cycle is announced, update the same row (§9.3) instead of adding a new one, so the alumni alignment and outreach history stay with it.
+
+### 9.1 What the site shows, and what never leaves Airtable
+
+| Public (on the card) | Internal (Airtable only) |
+| --- | --- |
+| Title (ES/EN), Organization, Scope, Type, Who it's for, Dates, Cost, Good to know (ES/EN), Application opens, Priority deadline, Application deadline, Program start/end, Official page, Application link, Languages served, Also list under topic, Order | Opportunity (row name), Focus, Alumni alignment, Alumni priority, Outreach status, Last shared on, Outreach notes, Verification, Verified on, Check again on, Sources & notes, Message (ES/EN) |
+
+- **Arizona / National** (Scope) are the two groups on the page.
+- **Open / Opens soon / Next cycle** is worked out on the page from the dates and today's date:
+  - A card moves to *Próximo ciclo / Next cycle* by itself the day after its **Application deadline**. With no deadline, it moves after the program ends.
+  - Before **Application opens**, it shows *Abre pronto / Opens soon*.
+  - **Cycle status = Awaiting next cycle** or **Closed** always shows Next cycle.
+  - The card shows *Quedan N días / N days left* in the last 14 days.
+- **Type = Workshop** shows a *Taller / Workshop* tag. **Also list under topic** places the card under that topic too (e.g. an IEP training under Special Education) while it is open.
+- Only **Status = Published** rows reach the site, after the *Sync resources from Airtable* pull request is merged (§6). Publish only rows whose **Verification = Verified on official page**.
+
+### 9.2 Monthly re-verify (first week of each month, ~30 min)
+
+1. Open the view **Watchlist — check for new cycle**, then sort the whole table by **Check again on**.
+2. For each row due:
+   - Open the **Official page**.
+   - Confirm the dates, deadline, cost, eligibility and links.
+   - Quote what you used in **Sources & notes**.
+3. Set **Verified on** to today. Set **Check again on** to one month later, or one week before the deadline, whichever comes first.
+4. Set **Verification**. If anything could not be checked, use *Partly verified*, list what is missing in Sources & notes, and set **Status = To review** until it is checked.
+5. Run the sync (§6) if a Published row changed.
+
+### 9.3 Roll a program to its next cycle
+
+1. When the program announces new dates, edit the **same row**:
+   - **Opportunity** (cycle year)
+   - Titles, if they name the year
+   - Application opens / Priority / Application deadline / Program start / Program end
+   - Dates, Cost and Good to know (ES/EN)
+   - Application link
+2. Set **Cycle status**: *Open* or *Opens soon*.
+3. Set **Outreach status = Not started**, and clear **Last shared on**.
+4. Re-verify (§9.2).
+5. Publish.
+6. While no cycle is announced, set **Cycle status = Awaiting next cycle**. Put the program's "get notified" link in **Application link**: the card then offers *Recibir aviso del próximo ciclo*.
+7. If a program ends for good, set **Status = Archived**. Never delete rows.
+
+### 9.4 Alumni communications
+
+**Who updates Outreach status:** the person who sends the message to alumni (PEA program staff; Danny Hernández by default). Update it the same day you send.
+
+The three steps below use one view each:
+
+1. **Not yet announced to alumni** — Status = Published, Outreach status = Not started or Drafted; sorted by Application deadline.
+   - Copy **Message (ES)**, then **Message (EN)**, into WhatsApp or email.
+   - Each message lists who it's for, the dates, the cost and the deadline, and an apply link.
+   - Each one ends with the Spanish page link `https://apply-pea.netlify.app/liderazgo` (shared links default to Spanish).
+   - Then set **Outreach status = Shared with alumni** and **Last shared on** = today.
+2. **Deadlines in next 30 days** — Status = Published, Application deadline within the next 30 days, Outreach status ≠ Not sharing; sorted by Application deadline.
+   - Send a reminder about a week before the deadline.
+   - Then set **Outreach status = Reminder sent**.
+3. **Watchlist — check for new cycle** — Cycle status = Awaiting next cycle or Opens soon; sorted by Check again on.
+   - These are the §9.2 checks.
+
+Use **Alumni priority** and **Alumni alignment** to decide who to send each message to. For narrow programs (e.g. Rising to Run, Victory), send to the alumni they fit rather than to the whole group. Set **Not sharing** when a program is not a fit.
+
+**Setting up the three views (one time, in Airtable):**
+1. Duplicate the view *All opportunities · by scope and deadline*.
+2. Rename the copy and set the filters above.
+3. Repeat for the other two.
+
+The Airtable connector cannot create views, so this step is manual.
+
+### 9.5 Assistant quick-start (leadership opportunities)
+
+Follow [`maintenance/specs/leadership-opportunity.v1.json`](../specs/leadership-opportunity.v1.json):
+
+1. Confirm the ask first.
+2. Check for duplicates in all statuses, by organization and by domain.
+3. Open the official page. Never guess eligibility, cost, dates or languages. Put unchecked items in **Sources & notes**.
+4. Write the row through the API with field IDs, **Status = To review**, Outreach status = Not started.
+5. Read the row back.
+6. Report the record ID, the open checks and the publish steps.
+
+No code change is needed for a new opportunity. Change code only for a new Type, Scope or Cycle status choice (`sync-resources.js` `OPP_*` maps, the spec, `facts.js → oppTypes`, `copy.js → res.opp`), then run `node maintenance/scripts/check-parity.js`.
+
 ## Files
 
 | File | Purpose |
@@ -224,5 +310,7 @@ For Claude or any assistant asked to add a resource. Field IDs, exact class and 
 | `maintenance/templates/resources-import.csv` | Empty bulk template (exact Airtable column names) |
 | `maintenance/templates/resources-import.example.csv` | Four filled examples |
 | `maintenance/scripts/validate-resource-import.js` | Bulk check; reads no Airtable data, writes nothing |
-| `maintenance/scripts/sync-resources.js` | The sync (Airtable → `resources.js`) |
+| `maintenance/scripts/sync-resources.js` | The sync (Airtable → `resources.js`), including Leadership Opportunities |
+| `maintenance/specs/leadership-opportunity.v1.json` | Leadership Opportunities field IDs, public/internal fields, choices and rules (§9) |
+| `maintenance/templates/leadership-opportunity-message.md` | Bilingual alumni message template (same text as the Message (ES/EN) fields) |
 | `maintenance/plans/resource-suggestions-plan-v1.0.md` | Participant suggestions and the review checks |

@@ -86,6 +86,16 @@ window.PEA_FACTS = {
      item: the Spanish version (title · ES) | the English version (title · EN); a version
      without a URL is left out. An item with `any` (one link for both languages) shows one
      link titled in the page language. Override with title_es / title_en. */
+  /* Leadership opportunity types (v0.25.0): the Type choices of Airtable · Leadership Opportunities, as the card tag. */
+  oppTypes: {
+    fellowship: { es: "Beca de liderazgo", en: "Fellowship" },
+    institute:  { es: "Instituto de liderazgo", en: "Leadership institute" },
+    campaign:   { es: "Capacitación para candidaturas", en: "Candidate training" },
+    policy:     { es: "Beca de políticas públicas", en: "Policy fellowship" },
+    workshop:   { es: "Taller", en: "Workshop" }
+  },
+  leadershipOpportunities: [],   /* filled by resources.js (Airtable); never edit here */
+
   materialTypes: {
     worksheet: { es: "Hoja de trabajo", en: "Participant worksheet" },
     comm:      { es: "Herramienta de comunicación", en: "Communication tool" },
@@ -114,7 +124,11 @@ window.PEA_FACTS = {
     quality:       { parent: "schools", es: "Educación de calidad", en: "Quality Education" },
     safety:        { parent: "schools", es: "Seguridad y bienestar", en: "Safety & Well-Being" },
     sped:          { parent: "schools", es: "Educación especial y estudiantes excepcionales", en: "Special Education & Exceptional Students" },
-    opportunities: { icon: "🎓", es: "Oportunidades y aprendizaje continuo", en: "Opportunities & Continued Learning" }
+    opportunities: { icon: "🎓", es: "Oportunidades y aprendizaje continuo", en: "Opportunities & Continued Learning" },
+    /* v0.25.0 (Danny Hernández, 2026-12-10): filled only from Airtable · Leadership Opportunities (source "opportunities"),
+       never from Resources rows, so it is not a choice in the Resources Topic field or the suggestion form. Arizona and
+       national programs as cards; a card moves to Próximo ciclo / Next cycle by itself once its deadline passes. */
+    leadership:    { icon: "🌟", es: "Oportunidades de liderazgo", en: "Leadership Opportunities", source: "opportunities" }
   },
 
   /* Materiales y recursos search (v0.23.13; draft for Danny Hernández's review). Each group lists words families
