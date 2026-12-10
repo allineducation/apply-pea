@@ -180,7 +180,7 @@ function build(resources, groups, opps) {
 function buildOpps(rows, topicKey, problems) {
   const out = [], https = (u) => !u || /^https:\/\//.test(u), day = (v) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
   rows.filter((r) => r.fields[O.status] === PUBLISHED && !OPP_SKIP_TYPES.includes(r.fields[O.type])).forEach((r) => {
-    const f = r.fields, where = `opportunity "${f[O.titleEn] || f[O.titleEs] || r.id}"`, it = {};
+    const f = r.fields, where = `opportunity "${f[O.titleEn] || f[O.titleEs] || r.id}"`, it = { id: r.id };   /* row identity: search de-dupes cross-listed copies only (Codex review, PR #80) */
     it.scope = OPP_SCOPE[f[O.scope]]; if (!it.scope) problems.push(`${where}: needs a Scope (Arizona or National)`);
     it.type = OPP_TYPE[f[O.type]]; if (!it.type) problems.push(`${where}: needs a known Type`);
     it.cycle = OPP_CYCLE[f[O.cycle]]; if (!it.cycle) problems.push(`${where}: needs a Cycle status`);
