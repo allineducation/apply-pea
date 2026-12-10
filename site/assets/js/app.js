@@ -764,7 +764,7 @@
       : st === "soon" ? ext(o.url || o.apply, esc(P.details), "btn btn-primary btn-sm")
       : (o.cycle === "next" && o.apply ? ext(o.apply, esc(P.notify), "btn btn-secondary btn-sm") : ext(o.url || o.apply, esc(P.official), "btn btn-secondary btn-sm"));
     var second = o.url && (st === "open" ? o.apply : st === "next" && o.cycle === "next" && o.apply) && o.url !== o.apply ? ext(o.url, esc(P.official), "opp-more") : "";
-    return '<li class="opp-li" data-q="' + esc(q) + '" data-l="' + esc((o.langs || []).join(" ")) + '"><div class="opp opp-' + st + '">' +
+    return '<li class="opp-li" data-opp="' + esc(o.apply || o.url) + '" data-q="' + esc(q) + '" data-l="' + esc((o.langs || []).join(" ")) + '"><div class="opp opp-' + st + '">' +
       '<p class="opp-tags"><span class="opp-state">' + esc(P.state[st]) + '</span><span class="opp-tag">' + esc(T[lang] || "") + '</span><span class="opp-tag">' + esc(P.scope[o.scope] || "") + "</span></p>" +
       '<h4 class="opp-t">' + esc(title) + "</h4>" + (o.org ? '<p class="opp-org">' + esc(o.org) + "</p>" : "") +
       (st === "next" && o.deadline && o.cycle !== "next" ? '<p class="opp-past">' + esc(P.pastNote) + "</p>" : "") +
@@ -1163,6 +1163,10 @@
       else if (full + part > 0) related.push({ li: li, score: full * 2 + part });
     });
     related.sort(function (a, b) { return b.score - a.score; });
+    /* an opportunity cross-listed under a second topic is one result, not two (Codex review, PR #80) */
+    var seenOpp = {}, once = function (li) { var k = li.getAttribute("data-opp"); if (!k) return true; if (seenOpp[k]) return false; return (seenOpp[k] = true); };
+    exact = exact.filter(once);
+    related = related.filter(function (r) { return once(r.li); });
     related = related.filter(function (r, i) { return r.score >= 1000 || i < 15; }).map(function (r) { return r.li; });
     var crumb = function (li) {
       var top = li.closest(".rec-topic"), sub = li.closest(".rec-sub"), grp = li.closest(".mat-group"), t = [];
