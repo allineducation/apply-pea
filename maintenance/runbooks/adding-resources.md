@@ -226,7 +226,7 @@ Outside leadership programs, fellowships, candidate trainings and family worksho
 
 | Public (on the card) | Internal (Airtable only) |
 | --- | --- |
-| Title (ES/EN), Organization, Scope, Type, Who it's for, Dates, Cost, Good to know (ES/EN), Application opens, Priority deadline, Application deadline, Program start/end, Official page, Application link, Languages served, Also list under topic, Order | Opportunity (row name), Focus, Alumni alignment, Alumni priority, Outreach status, Last shared on, Outreach notes, Verification, Verified on, Check again on, Sources & notes, Message (ES/EN) |
+| Title (ES/EN), Organization, Scope, Type, Audience, Who it's for, Dates, Cost, Good to know (ES/EN), Application opens, Priority deadline, Application deadline, Program start/end, Official page, Application link, Languages served, Also list under topic, Order | Opportunity (row name), Focus, Alumni alignment, Alumni priority, Outreach status, Last shared on, Outreach notes, Verification, Verified on, Check again on, Sources & notes, Message (ES/EN), AIE internal review, Shortlist 2026-12-09 (unverified) |
 
 - **Arizona / National** (Scope) are the two groups on the page.
 - **Open / Opens soon / Next cycle** is worked out on the page from the dates and today's date:
@@ -234,6 +234,14 @@ Outside leadership programs, fellowships, candidate trainings and family worksho
   - Before **Application opens**, it shows *Abre pronto / Opens soon*.
   - **Cycle status = Awaiting next cycle** or **Closed** always shows Next cycle.
   - The card shows *Quedan N días / N days left* in the last 14 days.
+- **Sections on the page**, in order:
+  1. *Arizona* and *Programas nacionales*: open or opening-soon offers for adult alumni.
+  2. *Para maestros y personal escolar*: **Audience = Educators & school staff**.
+  3. *Para jóvenes de familias exalumnas*: **Audience = Youth in alumni families**. Youth offers are never mixed with adult offers.
+  4. *Próximo ciclo*: adult alumni offers waiting for their next cycle.
+  5. *Recursos y organizaciones*: **Type = Resource**. These have no cycle or deadline.
+- **Audience** left empty counts as Alumni.
+- **Type = Event (not for hub)** (fundraising and networking events such as Victory Fund's National Brunch) never reaches the site, even if Published. Track it in Airtable with **Outreach status = Not sharing**.
 - **Type = Workshop** shows a *Taller / Workshop* tag. **Also list under topic** places the card under that topic too (e.g. an IEP training under Special Education) while it is open.
 - Only **Status = Published** rows reach the site, after the *Sync resources from Airtable* pull request is merged (§6). Publish only rows whose **Verification = Verified on official page**.
 
@@ -280,6 +288,30 @@ The three steps below use one view each:
 3. **Watchlist — check for new cycle** — Cycle status = Awaiting next cycle or Opens soon; sorted by Check again on.
    - These are the §9.2 checks.
 
+**Before you share anything**, follow the distribution rules from the 2026-12-09 alumni shortlist (Danny Hernández):
+- Put verified Arizona opportunities first in the main alumni announcement.
+- Keep these apart from one another:
+  - current applications
+  - interest lists and closed cohorts
+  - resources
+  - fundraising events
+- For each opportunity you share, confirm:
+  - the official application link
+  - deadline, eligibility and cost
+  - attendance requirements
+  - contact
+- Check what support is offered. The shortlist did not establish any of these:
+  - Spanish-language access or interpretation
+  - childcare and transportation
+  - travel support and stipends
+- Never call a program free unless every required fee and participant expense is clear.
+- Keep adult alumni offers separate from student offers meant for alumni families.
+- Tell apart:
+  - Victory Institute trainings from Victory Fund political activity
+  - the different Latino Victory entities. Confirm which one hosts each opportunity.
+- **AIE internal review = Needed** marks candidate-related or partisan opportunities. Route them through AIE's internal review before any organizational distribution, then set *Cleared*. This field is a flag only: the sync does not block on it.
+- Listing an opportunity is not an AIE endorsement.
+
 Use **Alumni priority** and **Alumni alignment** to decide who to send each message to. For narrow programs (e.g. Rising to Run, Victory), send to the alumni they fit rather than to the whole group. Set **Not sharing** when a program is not a fit.
 
 **Setting up the three views (one time, in Airtable):**
@@ -296,11 +328,14 @@ Follow [`maintenance/specs/leadership-opportunity.v1.json`](../specs/leadership-
 1. Confirm the ask first.
 2. Check for duplicates in all statuses, by organization and by domain.
 3. Open the official page. Never guess eligibility, cost, dates or languages. Put unchecked items in **Sources & notes**.
+   - When the source is a shortlist that was not re-verified, add the row with **Verification = Not verified**.
+   - Paste the shortlist's details verbatim into **Shortlist 2026-12-09 (unverified)**, or a similar internal note.
+   - Never let a shortlist value overwrite a field that was verified on an official page. Record the difference in the note instead.
 4. Write the row through the API with field IDs, **Status = To review**, Outreach status = Not started.
 5. Read the row back.
 6. Report the record ID, the open checks and the publish steps.
 
-No code change is needed for a new opportunity. Change code only for a new Type, Scope or Cycle status choice (`sync-resources.js` `OPP_*` maps, the spec, `facts.js → oppTypes`, `copy.js → res.opp`), then run `node maintenance/scripts/check-parity.js`.
+No code change is needed for a new opportunity. Change code only for a new Type, Scope, Audience or Cycle status choice (`sync-resources.js` `OPP_*` maps, the spec, `facts.js → oppTypes`, `copy.js → res.opp`), then run `node maintenance/scripts/check-parity.js`.
 
 ## Files
 

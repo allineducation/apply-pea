@@ -1,8 +1,8 @@
 {
-  "$comment": "Leadership Opportunities record spec (v0.25.0). check-parity.js keeps it equal to maintenance/scripts/sync-resources.js (O, OPP_SCOPE, OPP_TYPE, OPP_CYCLE).",
+  "$comment": "Leadership Opportunities record spec (v0.25.0). check-parity.js keeps it equal to maintenance/scripts/sync-resources.js (O, OPP_SCOPE, OPP_TYPE, OPP_CYCLE, OPP_SKIP_TYPES, OPP_AUDIENCE).",
   "meta": {
     "id": "leadership-opportunity",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "date": "2026-12-10",
     "owner": "Danny Hernández (PEA program lead)",
     "base_id": "app1VeAGxcVHsV2bQ",
@@ -57,16 +57,37 @@
         "Leadership institute",
         "Candidate & campaign training",
         "Policy fellowship",
-        "Workshop"
+        "Workshop",
+        "Internship",
+        "Scholarship",
+        "Youth program",
+        "Resource",
+        "Event (not for hub)"
       ],
-      "note": "Workshop shows a Taller / Workshop tag."
+      "note": "Card tag. Resource goes to the hub's separate resources section (no deadline). Event (not for hub) is for fundraising/networking events: tracked here, never synced.",
+      "hub_excluded": [
+        "Event (not for hub)"
+      ]
+    },
+    {
+      "key": "audience",
+      "airtable_field_name": "Audience",
+      "airtable_field_id": "fld5B5EPP5n8rl4ff",
+      "public": true,
+      "sync_key": "audience",
+      "choices": [
+        "Alumni",
+        "Educators & school staff",
+        "Youth in alumni families"
+      ],
+      "note": "Empty = Alumni. Educators and Youth get their own hub sections; youth offers are never mixed with adult alumni offers."
     },
     {
       "key": "focus",
       "airtable_field_name": "Focus",
       "airtable_field_id": "fldPKuRmfvQSyJcu5",
       "public": false,
-      "note": "Internal filter for comms (Education, Leadership, Public policy, Civic engagement, Running for office, Disability advocacy, Nonprofit skills)."
+      "note": "Internal filter for comms (Education, Leadership, Public policy, Civic engagement, Running for office, Disability advocacy, Nonprofit skills, School governance, Educator development, Youth leadership)."
     },
     {
       "key": "cycle_status",
@@ -346,6 +367,25 @@
       "airtable_field_id": "fldmwA12AJeMFpbvH",
       "public": false,
       "note": "Formula: English blurb; send after the Spanish one."
+    },
+    {
+      "key": "aie_internal_review",
+      "airtable_field_name": "AIE internal review",
+      "airtable_field_id": "fldkm11NFvahRqRVF",
+      "public": false,
+      "choices": [
+        "Needed",
+        "Cleared",
+        "Not needed"
+      ],
+      "note": "Candidate-related or partisan opportunities need AIE internal review before organizational distribution. Flag only; the sync does not block (Danny Hernández, 2026-12-10)."
+    },
+    {
+      "key": "shortlist_2026_12_09",
+      "airtable_field_name": "Shortlist 2026-12-09 (unverified)",
+      "airtable_field_id": "fldMfkeKIWYSKtoSC",
+      "public": false,
+      "note": "Verbatim row from the 2026-12-09 alumni shortlist. Not a verification; verified fields win and the difference is noted here."
     }
   ],
   "rules": [

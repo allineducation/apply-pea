@@ -54,3 +54,11 @@ Questions? Email pea@allineducation.org or call/text 602-759-0619.
 ```
 
 After sending, set **Outreach status** (Shared with alumni / Reminder sent) and **Last shared on** in Airtable.
+
+## Before you send (2026-12-09 shortlist rules)
+
+- **AIE internal review = Needed** (candidate-related or partisan offers): send only after it is *Cleared*.
+- Do not call a program free unless every required fee and participant expense is clear.
+- Send youth offers (Audience = Youth in alumni families) separately, framed for alumni's children, not as adult development.
+- Never share *Event (not for hub)* rows (e.g. fundraising events) in the opportunities announcement.
+- Listing an opportunity is not an AIE endorsement.

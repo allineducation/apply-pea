@@ -236,7 +236,9 @@ if (SUGGEST && !/^https:\/\/airtable\.com\//.test(SUGGEST)) problems.push("links
   const choices = (k) => ((LS.fields || []).find(f => f.key === k) || {}).choices || [];
   const sameSet = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
   if (!sameSet(choices("scope"), Object.keys(SYNC.OPP_SCOPE))) problems.push("leadership spec: Scope choices ≠ sync");
-  if (!sameSet(choices("type"), Object.keys(SYNC.OPP_TYPE))) problems.push("leadership spec: Type choices ≠ sync");
+  if (!sameSet(choices("type"), Object.keys(SYNC.OPP_TYPE).concat(SYNC.OPP_SKIP_TYPES))) problems.push("leadership spec: Type choices ≠ sync (OPP_TYPE + OPP_SKIP_TYPES)");
+  if (!sameSet(choices("audience"), Object.keys(SYNC.OPP_AUDIENCE))) problems.push("leadership spec: Audience choices ≠ sync");
+  Object.values(SYNC.OPP_TYPE).forEach(t => { if (!(FACTS.oppTypes || {})[t]) problems.push(`facts.oppTypes: missing "${t}"`); });
   if (!sameSet(choices("cycle_status"), Object.keys(SYNC.OPP_CYCLE))) problems.push("leadership spec: Cycle status choices ≠ sync");
   choices("also_list_under_topic").forEach(v => { if (!Object.values(TOPICS).some(t => t.en === v && !t.source)) problems.push(`leadership spec: "${v}" is not a site topic`); });
   if (!Object.values(TOPICS).some(t => t.source === "opportunities" && !t.parent)) problems.push("facts.topics: needs a main topic with source \"opportunities\"");

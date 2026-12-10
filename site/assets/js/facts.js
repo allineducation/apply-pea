@@ -92,7 +92,11 @@ window.PEA_FACTS = {
     institute:  { es: "Instituto de liderazgo", en: "Leadership institute" },
     campaign:   { es: "Capacitación para candidaturas", en: "Candidate training" },
     policy:     { es: "Beca de políticas públicas", en: "Policy fellowship" },
-    workshop:   { es: "Taller", en: "Workshop" }
+    workshop:   { es: "Taller", en: "Workshop" },
+    internship: { es: "Prácticas profesionales", en: "Internship" },
+    scholarship:{ es: "Beca de estudios", en: "Scholarship" },
+    youth:      { es: "Programa para jóvenes", en: "Youth program" },
+    resource:   { es: "Recurso", en: "Resource" }
   },
   leadershipOpportunities: [],   /* filled by resources.js (Airtable); never edit here */
 

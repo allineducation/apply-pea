@@ -76,7 +76,7 @@ Language selection is `?lang=es` or `?lang=en`, then the stored `aie_lang` prefe
 | **Resources** | link | Status (only **Published** reaches the site; **To review** = backlog; **Archived** = kept, hidden) · Title (ES/EN) · Link (ES) / Link (EN), or Link (both pages) with Languages served · Kind (ALL In Education material / Outside resource) · Material type · Topic · Classes · Groups · Featured in · Cohort · Order |
 | **Groups** | curated sub-group on a class card | Title (ES/EN) · Class · Topic (only when the group belongs to another topic) · Keep together · Order · Resources (**the order of this list is the order on the card**) |
 | **Submissions** | participant suggestion | The *Sugerir un recurso* form, alignment (A1–A4) and quality (Q1–Q6) checks |
-| **Leadership Opportunities** (v0.25.0) | program cycle | Public: Title, Organization, Scope (Arizona/National), Type, Who it's for, Dates, Cost, Good to know (ES/EN), application and program dates, Official page, Application link, Languages served, Also list under topic, Order. Internal (never synced): alumni alignment and priority, outreach status, verification, sources, Message (ES/EN). Runbook §9; spec `maintenance/specs/leadership-opportunity.v1.json` |
+| **Leadership Opportunities** (v0.25.0) | program cycle | Public: Title, Organization, Scope (Arizona/National), Type, Audience (Alumni / Educators / Youth), Who it's for, Dates, Cost, Good to know (ES/EN), application and program dates, Official page, Application link, Languages served, Also list under topic, Order. Internal (never synced): alumni alignment and priority, outreach status, verification, sources, Message (ES/EN), AIE internal review, Shortlist 2026-12-09 notes. Type *Event (not for hub)* is never synced. Runbook §9; spec `maintenance/specs/leadership-opportunity.v1.json` |
 
 How a row is placed: **Classes** puts it on a class card (outside any group); **Groups** puts it inside a curated group; **Featured in** puts it under ⭐ Destacado; **Cohort** (with Featured in, or on a Presentation) limits it to one cohort's events. A Published outside resource with none of these is an approved suggestion and shows only on Materiales y recursos, under its **Topic**. **Order** sorts rows outside groups (steps of 10).
 
@@ -175,11 +175,20 @@ Earlier QA: v0.10.0 checked nine routes in both languages at phone/desktop width
     - New table *Leadership Opportunities* (`tblLljFLPgWNMK8Tq`) in PEA Resource List, with 17 programs from Danny's Leadership Opportunities Shortlist, all **To review**:
       - Arizona: Valle del Sol HLI East Valley and Phoenix, Flinn-Brown, NAL Rising to Run, Valley Leadership Catalyze, Instituto Power Your Program, Encircle IEP training, ADE IEC Parent Training, ADE School Board School, Raising Voices Partners in Leadership, AIE LISTO Academy and Adelante Fellowship
       - National: IEL EPFP, Victory Candidate & Campaign Training (Providence), Victory Congressional Fellowship, NAL Ready to Lead Southwest, Obama Foundation Leaders USA
+    - Added 27 more records from Danny's 2026-12-09 *Alumni Leadership and Professional Development Opportunities* list (44 in all). All are **To review / Not verified**, with each list row kept verbatim in *Shortlist 2026-12-09 (unverified)*.
+      - Arizona: CivEx, HLI Pinal and West Valley, ASBA BOLTS Flagstaff and Tucson, the AEF Principals Leadership Academy, the Arizona Latino School Board Association, UA Arizona Teaching Fellows, the ASU Semiconductor Educator Fellowship, ADE 21st CCLC family engagement resources, Aliento Arizona's Future Fellowship, and the Flinn Scholarship.
+      - National: the CommunityShare and AASA educator programs, Family Voices, TEN Ignite, Victory San Francisco training, training extensions, the Leadership Fellowship and short-format trainings, the Victory Fund National Brunch (Airtable only), LIDERAMOS, Latino Victory's Path to Victory and spring internship, the CHCI Postgraduate and Public Policy fellowships and Congressional Internship, and CHCI NextGen.
+      - Where the list disagreed with a field verified on an official page (HLI deadlines), the verified value stays and the note records the difference. LISTO was set to Closed (deadline 2026-12-04), per the list.
+    - New fields:
+      - *Audience* (public): Alumni / Educators & school staff / Youth in alumni families.
+      - *AIE internal review* (internal; candidate or partisan offers are flagged *Needed*; flag only).
+      - *Shortlist 2026-12-09 (unverified)* (internal).
+      - New Types: Internship, Scholarship, Youth program, Resource, Event (not for hub).
     - Each row has verification status, quoted sources, alumni alignment, outreach status and formula messages (ES first), linking to `/liderazgo`.
   - **Sync:** `sync-resources.js` reads the table (public fields only) into `resources.js → leadership`, merged as `facts.leadershipOpportunities`.
   - **Site:**
     - New main topic `leadership` 🌟 (`source: "opportunities"`, so it is not a Resources/suggestion Topic choice).
-    - Cards grouped Arizona / Programas nacionales / Próximo ciclo, with tags, deadline, a days-left badge in the last 14 days, dates, cost, who it's for, language and good-to-know.
+    - Cards grouped Arizona / Programas nacionales / Para maestros y personal escolar / Para jóvenes de familias exalumnas / Próximo ciclo / Recursos y organizaciones, with tags, deadline, a days-left badge in the last 14 days, dates, cost, who it's for, language and good-to-know.
     - Open / Abre pronto / Próximo ciclo is computed from the dates in Arizona time (`?today=` previews). Past deadlines move to Próximo ciclo by themselves.
     - Workshops can also appear under another topic ("Also list under topic").
     - The cards are searchable and filterable like rows.

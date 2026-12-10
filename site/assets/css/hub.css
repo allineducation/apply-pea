@@ -1009,6 +1009,8 @@ body>.shell{flex:1 0 auto;width:100%}   /* short pages still seat the app bar at
 .opp-state{background:var(--tint-blue);color:var(--blue)}
 .opp-soon .opp-state{background:var(--tint-purple);color:var(--purple)}
 .opp-next .opp-state{background:var(--n12);color:var(--charcoal)}
+.opp-resource{border-left-color:var(--charcoal)}
+.opp-resource .opp-state{background:var(--n05);color:var(--charcoal)}   /* v0.25.0: resources carry no cycle */
 .opp-tag{background:var(--n05);color:var(--charcoal)}
 .opp-t{font-size:16px;font-weight:900;color:var(--blue);margin:0;line-height:1.3}
 .opp-next .opp-t{color:var(--charcoal)}
