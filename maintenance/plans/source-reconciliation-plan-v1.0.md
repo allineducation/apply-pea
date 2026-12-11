@@ -25,7 +25,7 @@ The sources drift because more than one of them claims the same fact. The fix is
 | **Resource candidates** not yet reviewed | **D**, as *To review* rows | B (research notes and evidence) | One review queue. B stays the place where research is done |
 | **Curriculum** (module codes, titles, descriptions, objectives, versions) | **A · Planning workbook** (curriculum reference) | C › Modules; hub `facts.js` module descriptions | A's Contents tab already calls itself "the authoritative PEA curriculum/scheduling reference" |
 | **Session dates and cohorts** | **C › Calendar** | Hub `facts.js` cohorts; A › Cohort Calendar | Hub metadata already names "Airtable · PEA · Calendar" as its source |
-| **Leadership opportunities** | D › Leadership Opportunities (new table) | none yet | Its description cites "runbook §9", which isn't on `main`. Needs documenting (§6, D-8) |
+| **Leadership opportunities** | D › Leadership Opportunities | Hub *Oportunidades de liderazgo* page (sync; public fields only) | Added in v0.25.0 (2026-12-10); see runbook §9 and `maintenance/specs/leadership-opportunity.v1.json` |
 
 Rule of thumb for staff: **a link lives in the Resource List, words about a module live in the Planning workbook, and a date lives in the Calendar.**
 
@@ -38,7 +38,7 @@ Method: links are compared by Google Drive file ID where there is one, and other
 - 375 distinct Published link keys in D; the hub has the same 375. **No hub link is missing from D, and none of D's Published links is missing from the hub.**
 - D holds 438 rows: 248 Published (188 outside resources, 58 AIE materials, **2 with no Kind**), 186 *To review* (**none with a Kind**) and 4 Archived.
 - **73 link keys appear on more than one row**, for example the Keep Learning CA pages, Colorín Colorado node 36889 and azed.gov/parents as both Published and *To review*, and everyoneon.org/espanol twice as *To review*.
-- A new **Leadership Opportunities** table (`tblLljFLPgWNMK8Tq`) exists but isn't documented in the repo.
+- A **Leadership Opportunities** table (`tblLljFLPgWNMK8Tq`) feeds the hub's *Oportunidades de liderazgo* page (v0.25.0, merged after this check). It's documented in runbook §9 and was outside this comparison.
 
 ### 3.2 A · Planning workbook: missing hub links (fixed, see §5)
 
@@ -86,7 +86,7 @@ Method: links are compared by Google Drive file ID where there is one, and other
 | | Add the 142 hub-only resources to B **only if** Danny wants B as a full research record (D-4) | B | Claude | 45 min |
 | **5 · Keep it aligned** | Every release that changes resources: the PR adds the new rows to A › Session Materials (same 14 columns) and a Change Log line | A | Claude | 10 min per release |
 | | Monthly: re-run this comparison (§3 method) and report differences | all | Claude | 15 min |
-| | Update `syncedAt` whenever cohort dates are checked against C › Calendar; document 7R–9T and Leadership Opportunities in the README | Hub | Claude | 20 min |
+| | Update `syncedAt` whenever cohort dates are checked against C › Calendar; note the 7R–9T material additions in the README | Hub | Claude | 20 min |
 
 ## 5. Quick fix applied today (Phase 0)
 
@@ -106,7 +106,7 @@ Method: links are compared by Google Drive file ID where there is one, and other
 | D-5 | Import pace for the 402 B-only candidates | 50 per batch, *Reviewed candidate* first; skip *Missing URL* and *Access unverified* until they're fixed |
 | D-6 | Who owns module wording edits | A first, then C in the same week, then `facts.js`. Log each in A › Change Log |
 | D-7 | Bump A's Contents version (v2.8.7 → v2.8.8)? | Yes, when Phase 1 lines are added |
-| D-8 | Leadership Opportunities table cites a "runbook §9" that isn't on `main` | Confirm where that work lives before Claude documents it |
+| D-8 | ~~Where the Leadership Opportunities work lives~~ | **Resolved 2026-12-11:** v0.25.0 is on `main` (runbook §9). No action |
 
 ## 7. Fit Standard check
 
