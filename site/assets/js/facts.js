@@ -375,7 +375,7 @@ window.PEA_FACTS = {
         /* Graduate recognitions / certificate pickups (Danny Hernández, 2026-12-11). Maricopa has two options; each card shows
            its venue with a Google Maps link (place: name, address, map). Arizona time = UTC−7. */
         { code: "RECM", kind: "milestone", sub: "recognition", start: "2026-12-14T16:00:00Z", end: "2026-12-14T18:00:00Z",
-          title_es: "Reconocimiento de graduados del condado Maricopa", title_en: "Maricopa County Graduate Recognition",
+          title_es: "Reconocimiento de graduados del condado Maricopa · Opción 1", title_en: "Maricopa County Graduate Recognition · Option 1",
           place: { name: "Alhambra Community Care Center", address: "5330 N. 23rd Ave., Phoenix, AZ 85015",
                    map: "https://www.google.com/maps/search/?api=1&query=5330+N+23rd+Ave+Phoenix+AZ+85015" } },
         { code: "RECY", kind: "milestone", sub: "recognition", start: "2026-12-15T21:15:00Z", end: "2026-12-15T22:15:00Z",
@@ -383,7 +383,7 @@ window.PEA_FACTS = {
           place: { name: "Gadsden School District Offices", address: "1350 E. Cesar Chavez Blvd., San Luis, AZ 85349",
                    map: "https://www.google.com/maps/search/?api=1&query=1350+E+Cesar+Chavez+Blvd+San+Luis+AZ+85349" } },
         { code: "RECM2", kind: "milestone", sub: "recognition", start: "2026-12-17T01:00:00Z", end: "2026-12-17T02:00:00Z",
-          title_es: "Reconocimiento de graduados del condado Maricopa", title_en: "Maricopa County Graduate Recognition",
+          title_es: "Reconocimiento de graduados del condado Maricopa · Opción 2", title_en: "Maricopa County Graduate Recognition · Option 2",
           place: { name: "ALL In Education Offices – Industrious", address: "2801 E. Camelback Rd., Suite 200, Phoenix, AZ 85016",
                    map: "https://www.google.com/maps/search/?api=1&query=2801+E+Camelback+Rd+Suite+200+Phoenix+AZ+85016" } }
       ]
