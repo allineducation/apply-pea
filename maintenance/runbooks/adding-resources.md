@@ -226,7 +226,7 @@ Outside leadership programs, fellowships, candidate trainings and family worksho
 
 | Public (on the card) | Internal (Airtable only) |
 | --- | --- |
-| Title (ES/EN), Organization, Scope, Type, Audience, Who it's for, Dates, Cost, Good to know (ES/EN), Application opens, Priority deadline, Application deadline, Program start/end, Official page, Application link, Languages served, Also list under topic, Order | Opportunity (row name), Focus, Alumni alignment, Alumni priority, Outreach status, Last shared on, Outreach notes, Verification, Verified on, Check again on, Sources & notes, Message (ES/EN), AIE internal review, Shortlist 2026-12-09 (unverified) |
+| Title (ES/EN), Organization, Scope, Type, Audience, Who it's for, Dates, Cost, Good to know (ES/EN), Application opens, Priority deadline, Application deadline, Program start/end, Official page, Application link, Languages served, Also list under topic, Order | Opportunity (row name), Focus, Alumni alignment, Alumni priority, Outreach status, Last shared on, Outreach notes, Verification, Verified on, Check again on, Sources & notes, Message (ES/EN), AIE internal review, How to join, Shortlist 2026-12-09 (unverified) |
 
 - **Arizona / National** (Scope) are the two groups on the page.
 - **Open / Opens soon / Next cycle** is worked out on the page from the dates and today's date:
@@ -310,6 +310,10 @@ The three steps below use one view each:
   - Victory Institute trainings from Victory Fund political activity
   - the different Latino Victory entities. Confirm which one hosts each opportunity.
 - **AIE internal review = Needed** marks candidate-related or partisan opportunities. Route them through AIE's internal review before any organizational distribution, then set *Cleared*. This field is a flag only: the sync does not block on it.
+- **How to join** (Danny Hernández, 2026-12-11) separates the two kinds of offers:
+  - *Registration*: a one-time learning session people sign up for and attend (workshops, trainings, webinars). Good for broad sends to all alumni.
+  - *Application*: a leadership experience with an application, selection and a cohort (fellowships, institutes, campaign trainings, internships). Best shared one-on-one with alumni who fit.
+  - Leave it empty for *Resource* rows. Set it on every new row; if the official page shows a selection step, choose *Application*.
 - Listing an opportunity is not an AIE endorsement.
 
 Use **Alumni priority** and **Alumni alignment** to decide who to send each message to. For narrow programs (e.g. Rising to Run, Victory), send to the alumni they fit rather than to the whole group. Set **Not sharing** when a program is not a fit.

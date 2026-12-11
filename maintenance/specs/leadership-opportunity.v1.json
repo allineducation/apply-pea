@@ -2,8 +2,8 @@
   "$comment": "Leadership Opportunities record spec (v0.25.0). check-parity.js keeps it equal to maintenance/scripts/sync-resources.js (O, OPP_SCOPE, OPP_TYPE, OPP_CYCLE, OPP_SKIP_TYPES, OPP_AUDIENCE).",
   "meta": {
     "id": "leadership-opportunity",
-    "version": "1.1.0",
-    "date": "2026-12-10",
+    "version": "1.2.0",
+    "date": "2026-12-11",
     "owner": "Danny Hernández (PEA program lead)",
     "base_id": "app1VeAGxcVHsV2bQ",
     "base_name": "PEA Resource List",
@@ -379,6 +379,17 @@
         "Not needed"
       ],
       "note": "Candidate-related or partisan opportunities need AIE internal review before organizational distribution. Flag only; the sync does not block (Danny Hernández, 2026-12-10)."
+    },
+    {
+      "key": "how_to_join",
+      "airtable_field_name": "How to join",
+      "airtable_field_id": "fldKIrvmzIk1FzOkp",
+      "public": false,
+      "choices": [
+        "Registration",
+        "Application"
+      ],
+      "note": "Registration = one-time learning session (sign up and attend). Application = leadership experience (apply, get selected, join a cohort). Empty for Resource rows. Internal for now: lets outreach views separate broad sends from one-on-one invitations (Danny Hernández, 2026-12-11)."
     },
     {
       "key": "shortlist_2026_12_09",
