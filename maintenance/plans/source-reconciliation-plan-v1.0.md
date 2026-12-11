@@ -31,13 +31,13 @@ Rule of thumb for staff: **a link lives in the Resource List, words about a modu
 
 ## 3. What I found (checked 2026-12-10)
 
-Method: I compared links by Google Drive file ID where there is one, and otherwise by URL, ignoring scheme, `www`, query, `#` and a trailing slash. The hub snapshot is `main` at 96d7201 (README v0.24.2).
+Method: links are compared by Google Drive file ID where there is one, and otherwise with the repo's own rules in `maintenance/specs/resource-record.v1.json` → `dedupe.normalize`: drop the scheme, a leading `www.`, `#fragment`, tracking parameters (`utm_*`, `fbclid`, `gclid`, `usp`) and a trailing slash, and **keep every other query parameter**, because YouTube `?v=` and Drive `?id=` identify the file. The hub snapshot is `main` at 96d7201 (README v0.24.2). Use the same rules every time you repeat this check (Phase 5).
 
 ### 3.1 Hub ↔ D · Resource List: aligned ✅
 
-- 373 distinct Published link keys in D; the hub has the same 373. **No hub link is missing from D, and none of D's Published links is missing from the hub.**
+- 375 distinct Published link keys in D; the hub has the same 375. **No hub link is missing from D, and none of D's Published links is missing from the hub.**
 - D holds 438 rows: 248 Published (188 outside resources, 58 AIE materials, **2 with no Kind**), 186 *To review* (**none with a Kind**) and 4 Archived.
-- **73 link keys appear on more than one row**, for example greatschools.org twice as Published, and the Keep Learning CA pages and Colorín Colorado node 36889 as both Published and *To review*.
+- **73 link keys appear on more than one row**, for example the Keep Learning CA pages, Colorín Colorado node 36889 and azed.gov/parents as both Published and *To review*, and everyoneon.org/espanol twice as *To review*.
 - A new **Leadership Opportunities** table (`tblLljFLPgWNMK8Tq`) exists but isn't documented in the repo.
 
 ### 3.2 A · Planning workbook: missing hub links (fixed, see §5)
@@ -57,9 +57,9 @@ Method: I compared links by Google Drive file ID where there is one, and otherwi
 
 ### 3.4 B · Family resources workbook: research backlog, not a mirror
 
-- 718 records with 663 distinct links. Status: Needs content review 488, Access unverified 101, Reviewed candidate 42, Archived 42, Needs language review 18, Missing URL 16, other 11.
-- **135 of the hub's 287 outside-resource links are not in B** (MDIGI 33, MOPHS 20, MPIP1 17, MHOME 12, MEXCP 12, MCOMM 8, MQUAL 7, MCENG 7, MREAD 6, MMATH 5, topic-only 8).
-- **483 non-archived records in B are not on the hub.** 94 of these are already in D as *To review*; **386 are in neither D nor the hub**.
+- 718 records with 681 distinct links. Status: Needs content review 488, Access unverified 101, Reviewed candidate 42, Archived 42, Needs language review 18, Missing URL 16, other 11.
+- **142 of the hub's 289 outside-resource links are not in B** (MDIGI 34, MOPHS 20, MPIP1 17, MHOME 12, MEXCP 12, MQUAL 11, MCENG 9, MCOMM 8, MREAD 6, MMATH 5, topic-only 8).
+- **505 non-archived records in B are not on the hub.** 100 of these are already in D as *To review*; **402 are in neither D nor the hub**.
 - B's *Airtable Plan* tab proposes a new "Family Resources" table in the **PEA** base (C). That **conflicts** with the 2026-11-14 decision that D is the resource source.
 
 ### 3.5 Hub metadata
@@ -75,7 +75,7 @@ Method: I compared links by Google Drive file ID where there is one, and otherwi
 | **1 · Lock the rules** (1 meeting) | Approve the §2 owner table; add one line to A › Contents and to B › Contents pointing to it | A, B | Danny | 15 min |
 | | Decide on C › Modules material fields (D-1) | C | Danny | 5 min |
 | | Retire B's "Family Resources table in PEA base" plan (D-2) | B | Danny | 5 min |
-| **2 · Clean D** (Resource List) | Merge the 73 duplicate link keys: keep the Published row and archive the other, or merge the classes. Export the list first | D | Claude, Danny approves | 1 h |
+| **2 · Clean D** (Resource List) | Merge the 73 duplicate link keys (matched with the `dedupe.normalize` rules, never by dropping the whole query): keep the Published row and archive the other, or merge the classes. Export the list first | D | Claude, Danny approves | 1 h |
 | | Set Kind on the 2 Published rows that have none | D | Claude | 5 min |
 | | Run *Sync resources from Airtable*; expect "No change" apart from the deduplication | Hub | Claude | 10 min |
 | **3 · Fix C** (Airtable PEA) | Delete the blank Modules record | C | Danny or Claude | 2 min |
@@ -83,7 +83,7 @@ Method: I compared links by Google Drive file ID where there is one, and otherwi
 | | Carry the 4 description edits from A to C; record them as RC-002 in A | C, A | Claude, Danny approves wording | 20 min |
 | **4 · Feed B into D** (batches) | For B records in *Reviewed candidate* status (42) first, then *Needs content review*: create D rows as *To review* with Topic and Kind, using `validate-resource-import.js` and runbook §5 | B → D | Claude, Danny reviews | ~30 min per 50 rows |
 | | Write back to B: add a **"In Resource List?"** column (Yes / To review / Published) so B shows where each candidate is | B | Claude | 30 min |
-| | Add the 135 hub-only resources to B **only if** Danny wants B as a full research record (D-4) | B | Claude | 45 min |
+| | Add the 142 hub-only resources to B **only if** Danny wants B as a full research record (D-4) | B | Claude | 45 min |
 | **5 · Keep it aligned** | Every release that changes resources: the PR adds the new rows to A › Session Materials (same 14 columns) and a Change Log line | A | Claude | 10 min per release |
 | | Monthly: re-run this comparison (§3 method) and report differences | all | Claude | 15 min |
 | | Update `syncedAt` whenever cohort dates are checked against C › Calendar; document 7R–9T and Leadership Opportunities in the README | Hub | Claude | 20 min |
@@ -102,8 +102,8 @@ Method: I compared links by Google Drive file ID where there is one, and otherwi
 | D-1 | C › Modules material fields: **retire** (point to D) or **refresh** each term? | **Retire (a).** They can't hold handouts or reference sheets, and they drift every term. One source is simpler and easier to sustain |
 | D-2 | B's proposal for a Family Resources table in C | **Drop it.** D already has the review flow, sync and validation |
 | D-3 | Duplicate rows in D: merge into one row with several classes, or keep separate rows per group? | Merge where Topic and title match; keep separate rows only where groups need different titles |
-| D-4 | Should B also list the 135 resources that are already published? | Only if B is meant to be a full research record; otherwise the "In Resource List?" column is enough |
-| D-5 | Import pace for the 386 B-only candidates | 50 per batch, *Reviewed candidate* first; skip *Missing URL* and *Access unverified* until they're fixed |
+| D-4 | Should B also list the 142 resources that are already published? | Only if B is meant to be a full research record; otherwise the "In Resource List?" column is enough |
+| D-5 | Import pace for the 402 B-only candidates | 50 per batch, *Reviewed candidate* first; skip *Missing URL* and *Access unverified* until they're fixed |
 | D-6 | Who owns module wording edits | A first, then C in the same week, then `facts.js`. Log each in A › Change Log |
 | D-7 | Bump A's Contents version (v2.8.7 → v2.8.8)? | Yes, when Phase 1 lines are added |
 | D-8 | Leadership Opportunities table cites a "runbook §9" that isn't on `main` | Confirm where that work lives before Claude documents it |
@@ -116,7 +116,7 @@ Method: I compared links by Google Drive file ID where there is one, and otherwi
 
 ## 8. Limits and time-sensitive notes
 
-- Counts are a snapshot from 2026-12-10/11. Edits after that date in any source will change them.
+- Counts are a snapshot from 2026-12-10/11, recounted on 2026-12-11 with the `dedupe.normalize` rules after review on [allineducation/apply-pea#82](https://github.com/allineducation/apply-pea/pull/82). The first count dropped every query parameter, which merged distinct YouTube and other links; the Planning workbook fix was rechecked and still covers every hub link. Edits after that date in any source will change them.
 - I matched links, not content. Matching links don't prove the file versions or wording are current.
-- I didn't open the 386 B-only candidates; their quality and status are as recorded in B.
+- I didn't open the 402 B-only candidates; their quality and status are as recorded in B.
 - A's 130 new rows inherit the formatting and validation of the rows above. Filters or views that use fixed row ranges may need widening.
