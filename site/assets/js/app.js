@@ -7,8 +7,8 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.25.0";
-  var UPDATED = "2026-12-10";
+  var VERSION = "0.25.1";
+  var UPDATED = "2026-12-11";
   var F = window.PEA_FACTS, T = window.T;
   var AZ = -7 * 3600 * 1000;                       /* Arizona: UTC-7, no DST */
   var LS_LANG = "aie_lang";
@@ -305,7 +305,7 @@
       return '<li><a class="up-next-card" href="#calendario/' + esc(eventKey(e)) + '">' + dateBadge(e) +
         '<span class="up-next-body"><span class="event-tags"><span class="category-badge badge-' + badgeOf(e) + '">' + esc(tt.kind) + "</span>" +
         (today ? '<span class="tag gold">' + esc(L.cal.today) + "</span>" : "") + "</span>" +
-        '<span class="up-next-t">' + esc(tt.topic) + '</span>' + (e.kind === "holiday" ? "" : '<span class="event-time">' + whenHtml(e) + "</span>") +
+        '<span class="up-next-t">' + esc(tt.topic) + '</span>' + (e.kind === "holiday" ? "" : '<span class="event-time">' + whenHtml(e) + "</span>") + placeHtml(e, "span") +
         '<span class="up-next-cta">' + esc(L.home.upNextCta) + "</span></span></a></li>";
     }).join("") + "</ul>";
   }
@@ -468,6 +468,13 @@
     return '<span class="date-badge"><span class="month">' + esc(D.months[d.getUTCMonth()].slice(0, 3)) + '</span><span class="day-number">' + d.getUTCDate() +
       '</span><span class="day-name">' + esc(D.short[d.getUTCDay()]) + "</span></span>";
   }
+  function placeHtml(e, tag) {                     /* venue + Google Maps link for in-person dates (v0.25.1) */
+    var p = e.place, t = tag || "p";             /* tag "span": inside a link card, so the address is plain text */
+    if (!p) return "";
+    var addr = t === "span" ? esc(p.address)
+      : ext(p.map, esc(p.address) + '<span class="sr-only"> — ' + esc(L.cal.mapLabel) + "</span>", "", ' target="_blank" rel="noopener"');
+    return "<" + t + ' class="event-place"><span aria-hidden="true">📍 </span><strong>' + esc(p.name) + "</strong>, " + addr + "</" + t + ">";
+  }
   function whenHtml(e) { return '<span aria-hidden="true">🕒 </span>' + esc(e.allDay ? L.cal.allDay : spanDash(e.start, e.end)); }
   function openLabel(kind) { var D = L.cal.detail; return kind === "info" ? D.openInfo : kind === "milestone" ? D.openMilestone : D.open; }
   function calMatch(e) {
@@ -504,7 +511,7 @@
     return '<li class="' + cls + '"' + (tog ? ' data-rowkey="' + esc(key) + '"' : "") + ">" + dateBadge(e) +
       '<div class="event-content"><div class="event-tags"><span class="category-badge badge-' + badgeOf(e) + '">' + esc(tt.kind) + "</span>" + tags + "</div>" +
       '<h3 class="event-title">' + title + "</h3>" +
-      (e.kind === "holiday" ? "" : '<p class="event-time">' + whenHtml(e) + "</p>") +
+      (e.kind === "holiday" ? "" : '<p class="event-time">' + whenHtml(e) + "</p>") + placeHtml(e) +
       (desc ? '<p class="event-desc">' + esc(desc) + "</p>" : "") + "</div>" +
       (x ? '<div class="event-det"' + (tog ? ' id="det-' + esc(key) + '"' : "") + (open ? "" : " hidden") + ">" + calDetail(e) + "</div>" : "") + "</li>";
   }
@@ -532,7 +539,8 @@
       '<div class="btnrow cal-actions"><button type="button" class="btn btn-primary" data-ics="all">' + esc(K.ics) + "</button>" +
       ext(link("cal"), esc(K.full), "btn btn-secondary") + "</div>" +
       '<p class="small">' + esc(K.icsHelp) + "</p>" +
-      section(K.springH, K.spring, "");
+      section(K.springH, K.spring, '<ul class="next-cohorts">' + K.cohorts.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
+        btnRow(ext(link("apply"), esc(K.interestCta), "btn btn-primary")));
   }
 
   /* ---------- Información y ayuda: help → team → our story, one page (v0.22.0) ---------- */
@@ -919,7 +927,7 @@
       lines.push("BEGIN:VEVENT", "UID:PEA-" + e._c + "-" + e.code + "@allineducation.org", "DTSTAMP:" + now,
         e.allDay ? "DTSTART;VALUE=DATE:" + icsDay(e.start) : "DTSTART:" + icsStamp(e.start),
         e.allDay ? "DTEND;VALUE=DATE:" + icsDay(e.end) : "DTEND:" + icsStamp(e.end), icsFold("SUMMARY:" + icsEsc(sum)),
-        icsFold("DESCRIPTION:" + icsEsc(desc)), (e.kind === "holiday" || e.kind === "milestone" ? "LOCATION:" : "LOCATION:Zoom"),   /* no venue is published for milestones */
+        icsFold("DESCRIPTION:" + icsEsc(desc)), icsFold("LOCATION:" + icsEsc(e.place ? e.place.name + ", " + e.place.address : e.kind === "holiday" || e.kind === "milestone" ? "" : "Zoom")),
         e.kind === "holiday" || e.kind === "milestone" ? "TRANSP:TRANSPARENT" : "TRANSP:OPAQUE", "END:VEVENT");
     });
     lines.push("END:VCALENDAR");
