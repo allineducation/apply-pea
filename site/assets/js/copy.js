@@ -192,7 +192,14 @@
         projectedLabel: "Por confirmar",
         projected: "Fechas proyectadas, aún por confirmar.",
         springH: "Próximas fechas",
-        spring: "Primavera de 2027: del 16 de marzo al 13 de mayo, los martes y jueves, de 5:00 a 6:30 p. m., hora de Arizona. Ya puede llenar el formulario de interés."
+        spring: "Estas son las fechas de las próximas cohortes. Todas las clases son por Zoom, hora de Arizona. Ya puede llenar el formulario de interés.",
+        cohorts: [
+          "Primavera de 2027: martes y jueves, de 5:00 a 6:30 p. m., del 16 de marzo al 13 de mayo.",
+          "Otoño de 2027: martes y jueves, de 5:00 a 6:30 p. m., del 5 de octubre al 7 de diciembre.",
+          "Primavera de 2028: martes y jueves, de 5:00 a 6:30 p. m., del 14 de marzo al 11 de mayo."
+        ],
+        interestCta: "Llenar el formulario de interés →",
+        mapLabel: "Abrir en Google Maps"
       },
 
       week: {
@@ -544,7 +551,14 @@
         projectedLabel: "To be confirmed",
         projected: "Projected dates, not yet confirmed.",
         springH: "Coming up",
-        spring: "Spring 2027: March 16–May 13, Tuesdays and Thursdays, 5:00–6:30 PM Arizona time. The interest form is open now."
+        spring: "Here are the dates for upcoming cohorts. All classes are on Zoom, Arizona time. The interest form is open now.",
+        cohorts: [
+          "Spring 2027: Tuesdays and Thursdays, 5:00–6:30 PM, March 16–May 13.",
+          "Fall 2027: Tuesdays and Thursdays, 5:00–6:30 PM, October 5–December 7.",
+          "Spring 2028: Tuesdays and Thursdays, 5:00–6:30 PM, March 14–May 11."
+        ],
+        interestCta: "Fill out the interest form →",
+        mapLabel: "Open in Google Maps"
       },
 
       week: {
