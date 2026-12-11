@@ -1,0 +1,404 @@
+{
+  "$comment": "Leadership Opportunities record spec (v0.25.0). check-parity.js keeps it equal to maintenance/scripts/sync-resources.js (O, OPP_SCOPE, OPP_TYPE, OPP_CYCLE, OPP_SKIP_TYPES, OPP_AUDIENCE).",
+  "meta": {
+    "id": "leadership-opportunity",
+    "version": "1.1.0",
+    "date": "2026-12-10",
+    "owner": "Danny Hernández (PEA program lead)",
+    "base_id": "app1VeAGxcVHsV2bQ",
+    "base_name": "PEA Resource List",
+    "table_id": "tblLljFLPgWNMK8Tq",
+    "table_name": "Leadership Opportunities",
+    "one_row_per": "program cycle (e.g. Flinn-Brown 2027); roll the same row forward to the next cycle",
+    "site_page": "Materiales y recursos → Oportunidades de liderazgo (/liderazgo, /leadership)",
+    "human_guide": "maintenance/runbooks/adding-resources.md §9"
+  },
+  "fields": [
+    {
+      "key": "opportunity",
+      "airtable_field_name": "Opportunity",
+      "airtable_field_id": "fldgRD64nmxDVSp1J",
+      "public": false,
+      "note": "Internal name: Organization · Program (cycle)."
+    },
+    {
+      "key": "status",
+      "airtable_field_name": "Status",
+      "airtable_field_id": "fldsQ714Oz2zUXDR2",
+      "public": true,
+      "sync_key": "status",
+      "choices": [
+        "Published",
+        "To review",
+        "Archived"
+      ],
+      "note": "Published / To review / Archived. Assistants write To review; Danny publishes."
+    },
+    {
+      "key": "scope",
+      "airtable_field_name": "Scope",
+      "airtable_field_id": "flddM0gM3B3JtYspl",
+      "public": true,
+      "sync_key": "scope",
+      "choices": [
+        "Arizona",
+        "National"
+      ],
+      "note": "Arizona or National: the two groups on the site."
+    },
+    {
+      "key": "type",
+      "airtable_field_name": "Type",
+      "airtable_field_id": "fldOQQWQBcGEujU33",
+      "public": true,
+      "sync_key": "type",
+      "choices": [
+        "Fellowship",
+        "Leadership institute",
+        "Candidate & campaign training",
+        "Policy fellowship",
+        "Workshop",
+        "Internship",
+        "Scholarship",
+        "Youth program",
+        "Resource",
+        "Event (not for hub)"
+      ],
+      "note": "Card tag. Resource goes to the hub's separate resources section (no deadline). Event (not for hub) is for fundraising/networking events: tracked here, never synced.",
+      "hub_excluded": [
+        "Event (not for hub)"
+      ]
+    },
+    {
+      "key": "audience",
+      "airtable_field_name": "Audience",
+      "airtable_field_id": "fld5B5EPP5n8rl4ff",
+      "public": true,
+      "sync_key": "audience",
+      "choices": [
+        "Alumni",
+        "Educators & school staff",
+        "Youth in alumni families"
+      ],
+      "note": "Empty = Alumni. Educators and Youth get their own hub sections; youth offers are never mixed with adult alumni offers."
+    },
+    {
+      "key": "focus",
+      "airtable_field_name": "Focus",
+      "airtable_field_id": "fldPKuRmfvQSyJcu5",
+      "public": false,
+      "note": "Internal filter for comms (Education, Leadership, Public policy, Civic engagement, Running for office, Disability advocacy, Nonprofit skills, School governance, Educator development, Youth leadership)."
+    },
+    {
+      "key": "cycle_status",
+      "airtable_field_name": "Cycle status",
+      "airtable_field_id": "fldqd5DVbtydRVkQ7",
+      "public": true,
+      "sync_key": "cycle",
+      "choices": [
+        "Open",
+        "Opens soon",
+        "Awaiting next cycle",
+        "Closed"
+      ],
+      "note": "Set when verifying. The site also moves a card to Next cycle once the Application deadline has passed."
+    },
+    {
+      "key": "organization",
+      "airtable_field_name": "Organization",
+      "airtable_field_id": "fldHbMox3FUzevvJd",
+      "public": true,
+      "sync_key": "org",
+      "note": "Shown on the card."
+    },
+    {
+      "key": "title_es",
+      "airtable_field_name": "Title (ES)",
+      "airtable_field_id": "fldUe5x2Ac2LwXq3r",
+      "public": true,
+      "sync_key": "titleEs",
+      "note": "Program name only (the card shows the organization separately)."
+    },
+    {
+      "key": "title_en",
+      "airtable_field_name": "Title (EN)",
+      "airtable_field_id": "fldvSA7S9qgG2hwlI",
+      "public": true,
+      "sync_key": "titleEn"
+    },
+    {
+      "key": "who_es",
+      "airtable_field_name": "Who it's for (ES)",
+      "airtable_field_id": "fldUFTYxPeEdjGDkm",
+      "public": true,
+      "sync_key": "whoEs",
+      "note": "Eligibility in plain words, from the official page. Never guess."
+    },
+    {
+      "key": "who_en",
+      "airtable_field_name": "Who it's for (EN)",
+      "airtable_field_id": "fldGxbcTtqLyPFsUY",
+      "public": true,
+      "sync_key": "whoEn"
+    },
+    {
+      "key": "dates_es",
+      "airtable_field_name": "Dates (ES)",
+      "airtable_field_id": "fldXdBShfqMxhgh91",
+      "public": true,
+      "sync_key": "datesEs",
+      "note": "Program dates and format as families should read them."
+    },
+    {
+      "key": "dates_en",
+      "airtable_field_name": "Dates (EN)",
+      "airtable_field_id": "fld91QNwsj2SMOXXS",
+      "public": true,
+      "sync_key": "datesEn"
+    },
+    {
+      "key": "cost_es",
+      "airtable_field_name": "Cost (ES)",
+      "airtable_field_id": "fldNYRhBSj0IcGE3j",
+      "public": true,
+      "sync_key": "costEs",
+      "note": "Exact figures from the official page, or 'Consulte el costo en la página oficial'."
+    },
+    {
+      "key": "cost_en",
+      "airtable_field_name": "Cost (EN)",
+      "airtable_field_id": "fldsgBHBSbe1pozEi",
+      "public": true,
+      "sync_key": "costEn"
+    },
+    {
+      "key": "good_to_know_es",
+      "airtable_field_name": "Good to know (ES)",
+      "airtable_field_id": "fld96TKvusSlMI7uc",
+      "public": true,
+      "sync_key": "noteEs",
+      "note": "Info sessions, materials to prepare, language help."
+    },
+    {
+      "key": "good_to_know_en",
+      "airtable_field_name": "Good to know (EN)",
+      "airtable_field_id": "fldanPu4KDkC1Hvrm",
+      "public": true,
+      "sync_key": "noteEn"
+    },
+    {
+      "key": "application_opens",
+      "airtable_field_name": "Application opens",
+      "airtable_field_id": "fldDNF7W1rDJEud54",
+      "public": true,
+      "sync_key": "opens",
+      "note": "YYYY-MM-DD. Before this date the card shows Abre pronto / Opens soon."
+    },
+    {
+      "key": "priority_deadline",
+      "airtable_field_name": "Priority deadline",
+      "airtable_field_id": "fld0AxHtMDmQzCKVG",
+      "public": true,
+      "sync_key": "priority",
+      "note": "YYYY-MM-DD."
+    },
+    {
+      "key": "application_deadline",
+      "airtable_field_name": "Application deadline",
+      "airtable_field_id": "fldfAMfl8pZh0zijT",
+      "public": true,
+      "sync_key": "deadline",
+      "note": "YYYY-MM-DD, final deadline. Drives Open vs Next cycle and the 30-day comms view."
+    },
+    {
+      "key": "program_start",
+      "airtable_field_name": "Program start",
+      "airtable_field_id": "fldoY6V2cYVeyRIcr",
+      "public": true,
+      "sync_key": "start",
+      "note": "YYYY-MM-DD. With no deadline, a card moves to Next cycle after the program ends (or starts, if no end)."
+    },
+    {
+      "key": "program_end",
+      "airtable_field_name": "Program end",
+      "airtable_field_id": "fldtnHbKwhDMRcW2o",
+      "public": true,
+      "sync_key": "end",
+      "note": "YYYY-MM-DD."
+    },
+    {
+      "key": "official_page",
+      "airtable_field_name": "Official page",
+      "airtable_field_id": "fldDgNqY3VTkSm0KV",
+      "public": true,
+      "sync_key": "url",
+      "note": "https:// only."
+    },
+    {
+      "key": "application_link",
+      "airtable_field_name": "Application link",
+      "airtable_field_id": "fldckn25bpbaKdz7f",
+      "public": true,
+      "sync_key": "apply",
+      "note": "https:// only. For programs awaiting a cycle, the sign-up-for-news link."
+    },
+    {
+      "key": "languages_served",
+      "airtable_field_name": "Languages served",
+      "airtable_field_id": "fldLD5erZLVHP5cvT",
+      "public": true,
+      "sync_key": "langs",
+      "choices": [
+        "Spanish",
+        "English"
+      ],
+      "note": "Spanish / English: the language the program is delivered in, from the official page."
+    },
+    {
+      "key": "also_list_under_topic",
+      "airtable_field_name": "Also list under topic",
+      "airtable_field_id": "fldHzhF9y17gQVonO",
+      "public": true,
+      "sync_key": "also",
+      "choices": [
+        "Special Education & Exceptional Students",
+        "Family & Community Engagement",
+        "Education Rights",
+        "Quality Education",
+        "Opportunities & Continued Learning"
+      ],
+      "note": "Optional: the card also appears under that Materiales y recursos topic."
+    },
+    {
+      "key": "order",
+      "airtable_field_name": "Order",
+      "airtable_field_id": "fld6lr7viMFRkvAnt",
+      "public": true,
+      "sync_key": "order",
+      "note": "Tie-breaker inside a group (lower first)."
+    },
+    {
+      "key": "alumni_alignment",
+      "airtable_field_name": "Alumni alignment (internal)",
+      "airtable_field_id": "fldHSQzMEQdnLP2c8",
+      "public": false,
+      "note": "Which alumni this fits and why. Never published."
+    },
+    {
+      "key": "alumni_priority",
+      "airtable_field_name": "Alumni priority",
+      "airtable_field_id": "fldWyDHeWQ43JHQJP",
+      "public": false,
+      "choices": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "note": "High / Medium / Low."
+    },
+    {
+      "key": "outreach_status",
+      "airtable_field_name": "Outreach status",
+      "airtable_field_id": "fld8ewPv7H82EdKd8",
+      "public": false,
+      "choices": [
+        "Not started",
+        "Drafted",
+        "Shared with alumni",
+        "Reminder sent",
+        "Not sharing"
+      ],
+      "note": "Not started / Drafted / Shared with alumni / Reminder sent / Not sharing."
+    },
+    {
+      "key": "last_shared_on",
+      "airtable_field_name": "Last shared on",
+      "airtable_field_id": "fldIWItXCTjxcd61O",
+      "public": false
+    },
+    {
+      "key": "outreach_notes",
+      "airtable_field_name": "Outreach notes (internal)",
+      "airtable_field_id": "fldjqeKDlBDvoXJou",
+      "public": false
+    },
+    {
+      "key": "verification",
+      "airtable_field_name": "Verification",
+      "airtable_field_id": "fldPq7YpgicxYtO6q",
+      "public": false,
+      "choices": [
+        "Verified on official page",
+        "Partly verified",
+        "Not verified"
+      ],
+      "note": "Verified on official page / Partly verified / Not verified. Only Verified rows should be Published."
+    },
+    {
+      "key": "verified_on",
+      "airtable_field_name": "Verified on",
+      "airtable_field_id": "fld0phrxzCT3l8v9f",
+      "public": false
+    },
+    {
+      "key": "check_again_on",
+      "airtable_field_name": "Check again on",
+      "airtable_field_id": "fld3fqqe0xG77gUTw",
+      "public": false,
+      "note": "Default: one month after Verified on, or one week before the deadline, whichever is sooner."
+    },
+    {
+      "key": "sources_notes",
+      "airtable_field_name": "Sources & notes (internal)",
+      "airtable_field_id": "fld4XjV89QXKe91iJ",
+      "public": false,
+      "note": "Quotes and URLs used to verify; open checks."
+    },
+    {
+      "key": "message_es",
+      "airtable_field_name": "Message (ES)",
+      "airtable_field_id": "fldolTLjgsFO6rCgB",
+      "public": false,
+      "note": "Formula: WhatsApp/email blurb in Spanish, linking to https://apply-pea.netlify.app/liderazgo."
+    },
+    {
+      "key": "message_en",
+      "airtable_field_name": "Message (EN)",
+      "airtable_field_id": "fldmwA12AJeMFpbvH",
+      "public": false,
+      "note": "Formula: English blurb; send after the Spanish one."
+    },
+    {
+      "key": "aie_internal_review",
+      "airtable_field_name": "AIE internal review",
+      "airtable_field_id": "fldkm11NFvahRqRVF",
+      "public": false,
+      "choices": [
+        "Needed",
+        "Cleared",
+        "Not needed"
+      ],
+      "note": "Candidate-related or partisan opportunities need AIE internal review before organizational distribution. Flag only; the sync does not block (Danny Hernández, 2026-12-10)."
+    },
+    {
+      "key": "shortlist_2026_12_09",
+      "airtable_field_name": "Shortlist 2026-12-09 (unverified)",
+      "airtable_field_id": "fldMfkeKIWYSKtoSC",
+      "public": false,
+      "note": "Verbatim row from the 2026-12-09 alumni shortlist. Not a verification; verified fields win and the difference is noted here."
+    }
+  ],
+  "rules": [
+    "Open the official page for every row; quote what you used in Sources & notes (internal). Never guess eligibility, cost, dates or languages.",
+    "Write Status = To review. Danny publishes.",
+    "Only public fields reach the site; internal fields never leave Airtable.",
+    "Spanish first; 'familias' not bare 'padres'; 'exalumnos', not 'egresados'; 'maestros', not 'docentes'; never 'empower' or any variant (empoderar, empoderamiento).",
+    "Do not translate 'ALL In Education' or 'Leadership · Power · Justice'.",
+    "Shared links in messages point to the Spanish page: https://apply-pea.netlify.app/liderazgo."
+  ],
+  "never": [
+    "Add opportunities to facts.js or edit resources.js by hand.",
+    "Delete rows (set Status = Archived).",
+    "Create new select choices in Scope, Type or Cycle status without the matching change in sync-resources.js and this spec."
+  ]
+}

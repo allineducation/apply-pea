@@ -7,8 +7,8 @@
 (function () {
   "use strict";
 
-  var VERSION = "0.24.2";
-  var UPDATED = "2026-12-01";
+  var VERSION = "0.25.1";
+  var UPDATED = "2026-12-11";
   var F = window.PEA_FACTS, T = window.T;
   var AZ = -7 * 3600 * 1000;                       /* Arizona: UTC-7, no DST */
   var LS_LANG = "aie_lang";
@@ -305,7 +305,7 @@
       return '<li><a class="up-next-card" href="#calendario/' + esc(eventKey(e)) + '">' + dateBadge(e) +
         '<span class="up-next-body"><span class="event-tags"><span class="category-badge badge-' + badgeOf(e) + '">' + esc(tt.kind) + "</span>" +
         (today ? '<span class="tag gold">' + esc(L.cal.today) + "</span>" : "") + "</span>" +
-        '<span class="up-next-t">' + esc(tt.topic) + '</span>' + (e.kind === "holiday" ? "" : '<span class="event-time">' + whenHtml(e) + "</span>") +
+        '<span class="up-next-t">' + esc(tt.topic) + '</span>' + (e.kind === "holiday" ? "" : '<span class="event-time">' + whenHtml(e) + "</span>") + placeHtml(e, "span") +
         '<span class="up-next-cta">' + esc(L.home.upNextCta) + "</span></span></a></li>";
     }).join("") + "</ul>";
   }
@@ -468,6 +468,13 @@
     return '<span class="date-badge"><span class="month">' + esc(D.months[d.getUTCMonth()].slice(0, 3)) + '</span><span class="day-number">' + d.getUTCDate() +
       '</span><span class="day-name">' + esc(D.short[d.getUTCDay()]) + "</span></span>";
   }
+  function placeHtml(e, tag) {                     /* venue + Google Maps link for in-person dates (v0.25.1) */
+    var p = e.place, t = tag || "p";             /* tag "span": inside a link card, so the address is plain text */
+    if (!p) return "";
+    var addr = t === "span" ? esc(p.address)
+      : ext(p.map, esc(p.address) + '<span class="sr-only"> — ' + esc(L.cal.mapLabel) + "</span>", "", ' target="_blank" rel="noopener"');
+    return "<" + t + ' class="event-place"><span aria-hidden="true">📍 </span><strong>' + esc(p.name) + "</strong>, " + addr + "</" + t + ">";
+  }
   function whenHtml(e) { return '<span aria-hidden="true">🕒 </span>' + esc(e.allDay ? L.cal.allDay : spanDash(e.start, e.end)); }
   function openLabel(kind) { var D = L.cal.detail; return kind === "info" ? D.openInfo : kind === "milestone" ? D.openMilestone : D.open; }
   function calMatch(e) {
@@ -504,7 +511,7 @@
     return '<li class="' + cls + '"' + (tog ? ' data-rowkey="' + esc(key) + '"' : "") + ">" + dateBadge(e) +
       '<div class="event-content"><div class="event-tags"><span class="category-badge badge-' + badgeOf(e) + '">' + esc(tt.kind) + "</span>" + tags + "</div>" +
       '<h3 class="event-title">' + title + "</h3>" +
-      (e.kind === "holiday" ? "" : '<p class="event-time">' + whenHtml(e) + "</p>") +
+      (e.kind === "holiday" ? "" : '<p class="event-time">' + whenHtml(e) + "</p>") + placeHtml(e) +
       (desc ? '<p class="event-desc">' + esc(desc) + "</p>" : "") + "</div>" +
       (x ? '<div class="event-det"' + (tog ? ' id="det-' + esc(key) + '"' : "") + (open ? "" : " hidden") + ">" + calDetail(e) + "</div>" : "") + "</li>";
   }
@@ -532,7 +539,8 @@
       '<div class="btnrow cal-actions"><button type="button" class="btn btn-primary" data-ics="all">' + esc(K.ics) + "</button>" +
       ext(link("cal"), esc(K.full), "btn btn-secondary") + "</div>" +
       '<p class="small">' + esc(K.icsHelp) + "</p>" +
-      section(K.springH, K.spring, "");
+      section(K.springH, K.spring, '<ul class="next-cohorts">' + K.cohorts.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
+        btnRow(ext(link("apply"), esc(K.interestCta), "btn btn-primary")));
   }
 
   /* ---------- Información y ayuda: help → team → our story, one page (v0.22.0) ---------- */
@@ -621,7 +629,7 @@
       }).join("") + "</div>" +
       '<div id="faqnone" hidden>' + callout("gold", L.ui.noResultsLabel, esc(L.ui.noResults)) + "</div>", o) +
       section(P.linksH, "", links, o) +
-      section(P.alumniH, P.alumniText, "", { level: 3, id: "p-despues" });
+      section(P.alumniH, P.alumniText, oppTopic() ? btnRow(inLink("#recursos/" + oppTopic(), P.alumniCta, "btn-primary")) : "", { level: 3, id: "p-despues" });   /* v0.25.0 */
     return secHead("ayuda") + learnNavHtml() + learnGroup("preguntas", help) + learnGroup("equipo", teamHtml()) + learnGroup("historia", storyHtml());
   }
 
@@ -681,7 +689,7 @@
   function byName(a, b) { return topicName(a).localeCompare(topicName(b), lang); }
   function resourceIndex() {
     var B = {}, seen = {};
-    var bucket = function (k) { return B[k] || (B[k] = { featured: [], aie: [], res: [], classes: [] }); };
+    var bucket = function (k) { return B[k] || (B[k] = { featured: [], aie: [], res: [], classes: [], opps: [] }); };
     var fresh = function (it) { var k = linkKey(it); if (seen[k]) return false; seen[k] = true; return true; };
     var note = function (k, e) { var c = bucket(k).classes; if (c.indexOf(e) === -1) c.push(e); };
     /* v0.23.6: a row moved here from another class (its own `topic`) gives way when a class of that topic lists the
@@ -716,14 +724,96 @@
     (F.communityResources || []).forEach(function (r) {
       if (F.topics[r.topic] && hasLink(r) && fresh(r)) bucket(r.topic).res.push(r);
     });
+    /* v0.25.0: leadership opportunities (facts.leadershipOpportunities, from Airtable · Leadership Opportunities) fill their
+       own topic; a workshop can also sit under another topic ("Also list under topic") while it is open or opening soon. */
+    var home = oppTopic();
+    (F.leadershipOpportunities || []).forEach(function (o) {
+      if (!o.apply && !o.url) return;
+      if (home) bucket(home).opps.push(o);
+      if (o.also && F.topics[o.also] && !F.topics[o.also].source && oppState(o) !== "next") bucket(o.also).opps.push(o);
+    });
     return B;
   }
   function noCtx(g) {                             /* inside a class group the class is already named */
     return Object.assign({}, g, { items: g.items.map(function (it) { var c = Object.assign({}, it); delete c.ctx_es; delete c.ctx_en; return c; }) });
   }
+  /* ---------- Leadership opportunities (v0.25.0; Danny Hernández, 2026-12-10) ----------
+     Cards, not rows: who it's for, dates, cost and deadline at a glance. Arizona and National are two sections; inside
+     each, open and opening-soon programs come first (soonest deadline first), then Próximo ciclo / Next cycle. A card
+     moves to Next cycle by itself the day after its deadline (Arizona time; ?today= previews another day), or after the
+     program ends when there is no deadline. Each card is an li of a .mat-list with data-q/data-l, so the search,
+     the language filter and the counts treat it like any other row. */
+  function oppTopic() { var k = Object.keys(F.topics).filter(function (t) { return F.topics[t].source === "opportunities"; }); return k[0] || ""; }
+  function oppDay(ymd) { return Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10)); }
+  function oppState(o) {
+    var today = dayKey(NOW);
+    if (o.type === "resource") return "resource";   /* v0.25.0: no cycle, always listed */
+    if (o.cycle === "next" || o.cycle === "closed") return "next";
+    if (o.deadline) { if (oppDay(o.deadline) < today) return "next"; }
+    else { var last = o.end || o.start; if (last && oppDay(last) < today) return "next"; }
+    if (o.opens) return oppDay(o.opens) > today ? "soon" : "open";
+    return o.cycle === "soon" ? "soon" : "open";
+  }
+  function oppCard(o) {
+    var P = L.res.opp, st = oppState(o), T = (F.oppTypes || {})[o.type] || {}, other = lang === "es" ? "en" : "es";
+    var pick = function (k) { return o[k + "_" + lang] || o[k + "_" + other] || ""; };
+    var title = pick("title"), today = dayKey(NOW);
+    var q = norm([o.title_es, o.title_en, o.org, o.who_es, o.who_en, o.dates_es, o.dates_en, T.es, T.en, P.scopeWords[o.scope]].filter(Boolean).join(" "));
+    var row = function (label, html) { return html ? "<dt>" + esc(label) + "</dt><dd>" + html + "</dd>" : ""; };
+    var dl = "";
+    if (o.deadline && st !== "next") {
+      var left = Math.round((oppDay(o.deadline) - today) / 864e5);
+      dl += row(P.deadline, '<strong>' + esc(ymdLong(o.deadline)) + "</strong>" + (left <= 14 ? ' <span class="opp-left">' + esc(P.daysLeft(left)) + "</span>" : ""));
+    }
+    if (o.priority && st !== "next" && oppDay(o.priority) >= today) dl += row(P.priority, esc(ymdLong(o.priority)));
+    if (o.opens && st === "soon") dl += row(P.opens, esc(ymdLong(o.opens)));
+    dl += row(P.dates, esc(pick("dates"))) + row(P.cost, esc(pick("cost"))) + row(P.who, esc(pick("who"))) +
+      row(P.lang, (o.langs || []).map(function (l) { return esc(P.langNames[l]); }).join(" · ")) + row(P.note, esc(pick("note")));
+    var main = st === "resource" ? ext(o.url || o.apply, esc(P.details), "btn btn-secondary btn-sm")
+      : st === "open" ? ext(o.apply || o.url, esc(o.apply ? P.apply : P.details), "btn btn-primary btn-sm")
+      : st === "soon" ? ext(o.url || o.apply, esc(P.details), "btn btn-primary btn-sm")
+      : (o.cycle === "next" && o.apply ? ext(o.apply, esc(P.notify), "btn btn-secondary btn-sm") : ext(o.url || o.apply, esc(P.official), "btn btn-secondary btn-sm"));
+    var second = st !== "resource" && o.url && (st === "open" ? o.apply : st === "next" && o.cycle === "next" && o.apply) && o.url !== o.apply ? ext(o.url, esc(P.official), "opp-more") : "";
+    return '<li class="opp-li" data-opp="' + esc(o.id || [o.apply || o.url, o.title_en, o.start].join("|")) + '" data-q="' + esc(q) + '" data-l="' + esc((o.langs || []).join(" ")) + '"><div class="opp opp-' + st + '">' +
+      '<p class="opp-tags"><span class="opp-state">' + esc(P.state[st]) + "</span>" + (st === "resource" ? "" : '<span class="opp-tag">' + esc(T[lang] || "") + "</span>") + '<span class="opp-tag">' + esc(P.scope[o.scope] || "") + "</span></p>" +
+      '<h4 class="opp-t">' + esc(title) + "</h4>" + (o.org ? '<p class="opp-org">' + esc(o.org) + "</p>" : "") +
+      (st === "next" && o.deadline && o.cycle !== "next" ? '<p class="opp-past">' + esc(P.pastNote) + "</p>" : "") +
+      (dl ? '<dl class="opp-dl">' + dl + "</dl>" : "") + '<p class="opp-act">' + main + second + "</p></div></li>";
+  }
+  function oppSort(list) {
+    var k = function (o) { var d = o.deadline || o.opens || o.start; return d ? oppDay(d) : 9e15; };   /* soonest date that matters first */
+    return list.map(function (o, i) { return [o, i]; }).sort(function (a, b) { return (k(a[0]) - k(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
+  }
+  function oppSection(key, name, h, list, open, lead) {
+    if (!list.length) return "";
+    var k = key + ":" + name, isOpen = matOpen[k] === undefined ? open : matOpen[k];
+    return '<details class="res-sec res-opps" data-k="' + esc(k) + '"' + (isOpen ? " open" : "") + "><summary><span>" + esc(h) + '</span><span class="mat-count">' + list.length + "</span></summary>" +
+      (lead ? '<p class="det-lead">' + esc(lead) + "</p>" : "") + '<ul class="mat-list opp-list">' + list.map(oppCard).join("") + "</ul></details>";
+  }
+  function oppBody(k, b) {
+    var P = L.res.opp, key = "rec-" + k;
+    if (!b.opps.length) return "";
+    if (!F.topics[k].source) return oppSection(key, "opps", P.alsoH, oppSort(b.opps), true);
+    /* v0.25.0: adult alumni offers by scope, then educators and youth in their own sections (youth never mixed
+       with adult offers), next-cycle adult offers, and resources (no deadline) last. Within a section: open and
+       opening soon first, then next cycle; Arizona before national. */
+    var st = oppState, aud = function (o) { return o.aud || "alumni"; };
+    var res = b.opps.filter(function (o) { return st(o) === "resource"; }), rest = b.opps.filter(function (o) { return st(o) !== "resource"; });
+    var adult = rest.filter(function (o) { return aud(o) === "alumni"; });
+    var live = adult.filter(function (o) { return st(o) !== "next"; }), later = adult.filter(function (o) { return st(o) === "next"; });
+    var azFirst = function (l) { return l.filter(function (o) { return o.scope === "az"; }).concat(l.filter(function (o) { return o.scope !== "az"; })); };
+    var group = function (a) { var l = rest.filter(function (o) { return aud(o) === a; }); return oppSort(l.filter(function (o) { return st(o) !== "next"; })).concat(azFirst(l.filter(function (o) { return st(o) === "next"; }))); };
+    return '<p class="det-lead opp-lead">' + esc(P.lead) + "</p>" + ["az", "us"].map(function (s) {
+      var mine = function (o) { return o.scope === s; };
+      return oppSection(key, s, P.scopeH[s], oppSort(live.filter(mine)), true);
+    }).join("") + oppSection(key, "edu", P.eduH, group("educators"), true, P.eduLead) +
+      oppSection(key, "youth", P.youthH, group("youth"), true, P.youthLead) +
+      oppSection(key, "next", P.nextH, azFirst(later), false, P.nextLead) +
+      oppSection(key, "res", P.resH, azFirst(res), false, P.resLead);
+  }
   function topicBody(k, b) {
     var D = L.cal.detail, R = L.res, key = "rec-" + k;
-    return resSection("featured", D.secFeatured, b.featured, true, key) +
+    return oppBody(k, b) + resSection("featured", D.secFeatured, b.featured, true, key) +
       resSection("aie", D.secAie, b.aie.length === 1 ? b.aie[0].items : b.aie.map(noCtx), true, key) +   /* one class: its rows directly (they name their class, v0.24.1); several: one group per class, whose title names it */
       resSection("more", D.secMore, splitByLang(b.res, false), false, key) +
       resSection("other", D.secOther, splitByLang(b.res, true), false, key, D.secOtherLead) +
@@ -731,7 +821,7 @@
         return '<a href="#calendario/' + esc(eventKey(e)) + '">' + esc(e.code) + "</a>";
       }).join(", ") + "</p>" : "");
   }
-  function bucketCount(b) { return b ? rowCount(b.featured) + rowCount(b.aie) + rowCount(b.res) : 0; }
+  function bucketCount(b) { return b ? rowCount(b.featured) + rowCount(b.aie) + rowCount(b.res) + b.opps.length : 0; }
   /* Filters (v0.23.14): topic (main topics and their sub-topics), language (a version in Spanish, in English, or both)
      and type (ALL In Education materials or other organizations' resources). They work alone or with the search. */
   var resFilter = { topic: "", lang: "", type: "" };
@@ -837,7 +927,7 @@
       lines.push("BEGIN:VEVENT", "UID:PEA-" + e._c + "-" + e.code + "@allineducation.org", "DTSTAMP:" + now,
         e.allDay ? "DTSTART;VALUE=DATE:" + icsDay(e.start) : "DTSTART:" + icsStamp(e.start),
         e.allDay ? "DTEND;VALUE=DATE:" + icsDay(e.end) : "DTEND:" + icsStamp(e.end), icsFold("SUMMARY:" + icsEsc(sum)),
-        icsFold("DESCRIPTION:" + icsEsc(desc)), (e.kind === "holiday" || e.kind === "milestone" ? "LOCATION:" : "LOCATION:Zoom"),   /* no venue is published for milestones */
+        icsFold("DESCRIPTION:" + icsEsc(desc)), icsFold("LOCATION:" + icsEsc(e.place ? e.place.name + ", " + e.place.address : e.kind === "holiday" || e.kind === "milestone" ? "" : "Zoom")),
         e.kind === "holiday" || e.kind === "milestone" ? "TRANSP:TRANSPARENT" : "TRANSP:OPAQUE", "END:VEVENT");
     });
     lines.push("END:VCALENDAR");
@@ -1094,6 +1184,10 @@
       else if (full + part > 0) related.push({ li: li, score: full * 2 + part });
     });
     related.sort(function (a, b) { return b.score - a.score; });
+    /* an opportunity cross-listed under a second topic is one result, not two (Codex review, PR #80) */
+    var seenOpp = {}, once = function (li) { var k = li.getAttribute("data-opp"); if (!k) return true; if (seenOpp[k]) return false; return (seenOpp[k] = true); };
+    exact = exact.filter(once);
+    related = related.filter(function (r) { return once(r.li); });
     related = related.filter(function (r, i) { return r.score >= 1000 || i < 15; }).map(function (r) { return r.li; });
     var crumb = function (li) {
       var top = li.closest(".rec-topic"), sub = li.closest(".rec-sub"), grp = li.closest(".mat-group"), t = [];

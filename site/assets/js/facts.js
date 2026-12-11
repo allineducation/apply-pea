@@ -86,6 +86,20 @@ window.PEA_FACTS = {
      item: the Spanish version (title · ES) | the English version (title · EN); a version
      without a URL is left out. An item with `any` (one link for both languages) shows one
      link titled in the page language. Override with title_es / title_en. */
+  /* Leadership opportunity types (v0.25.0): the Type choices of Airtable · Leadership Opportunities, as the card tag. */
+  oppTypes: {
+    fellowship: { es: "Beca de liderazgo", en: "Fellowship" },
+    institute:  { es: "Instituto de liderazgo", en: "Leadership institute" },
+    campaign:   { es: "Capacitación para candidaturas", en: "Candidate training" },
+    policy:     { es: "Beca de políticas públicas", en: "Policy fellowship" },
+    workshop:   { es: "Taller", en: "Workshop" },
+    internship: { es: "Prácticas profesionales", en: "Internship" },
+    scholarship:{ es: "Beca de estudios", en: "Scholarship" },
+    youth:      { es: "Programa para jóvenes", en: "Youth program" },
+    resource:   { es: "Recurso", en: "Resource" }
+  },
+  leadershipOpportunities: [],   /* filled by resources.js (Airtable); never edit here */
+
   materialTypes: {
     worksheet: { es: "Hoja de trabajo", en: "Participant worksheet" },
     comm:      { es: "Herramienta de comunicación", en: "Communication tool" },
@@ -114,7 +128,11 @@ window.PEA_FACTS = {
     quality:       { parent: "schools", es: "Educación de calidad", en: "Quality Education" },
     safety:        { parent: "schools", es: "Seguridad y bienestar", en: "Safety & Well-Being" },
     sped:          { parent: "schools", es: "Educación especial y estudiantes excepcionales", en: "Special Education & Exceptional Students" },
-    opportunities: { icon: "🎓", es: "Oportunidades y aprendizaje continuo", en: "Opportunities & Continued Learning" }
+    opportunities: { icon: "🎓", es: "Oportunidades y aprendizaje continuo", en: "Opportunities & Continued Learning" },
+    /* v0.25.0 (Danny Hernández, 2026-12-10): filled only from Airtable · Leadership Opportunities (source "opportunities"),
+       never from Resources rows, so it is not a choice in the Resources Topic field or the suggestion form. Arizona and
+       national programs as cards; a card moves to Próximo ciclo / Next cycle by itself once its deadline passes. */
+    leadership:    { icon: "🌟", es: "Oportunidades de liderazgo", en: "Leadership Opportunities", source: "opportunities" }
   },
 
   /* Materiales y recursos search (v0.23.13; draft for Danny Hernández's review). Each group lists words families
@@ -354,12 +372,20 @@ window.PEA_FACTS = {
         { code: "9R",  kind: "cls", module: "MPIP2", start: "2026-12-04T00:00:00Z", end: "2026-12-04T01:30:00Z", title_es: "Poniéndolo en práctica II", title_en: "Putting It Into Practice II" },
         { code: "10T", kind: "cls", module: "MGRAD", start: "2026-12-09T00:00:00Z", end: "2026-12-09T01:30:00Z", title_es: "Graduación", title_en: "Graduation", grad: true, milestone: "end" },
         { code: "10R", kind: "focus",   start: "2026-12-11T00:00:00Z", end: "2026-12-11T01:30:00Z" },
-        /* Graduate recognitions (Danny, 2026-10-01). Maricopa: Mon Dec 14, 9:00–11:00 AM Arizona.
-           Yuma: date to be confirmed. Undated events stay here but are never shown; add start/end (UTC) to publish. */
+        /* Graduate recognitions / certificate pickups (Danny Hernández, 2026-12-11). Maricopa has two options; each card shows
+           its venue with a Google Maps link (place: name, address, map). Arizona time = UTC−7. */
         { code: "RECM", kind: "milestone", sub: "recognition", start: "2026-12-14T16:00:00Z", end: "2026-12-14T18:00:00Z",
-          title_es: "Reconocimiento de graduados del condado Maricopa", title_en: "Maricopa County Graduate Recognition" },
-        { code: "RECY", kind: "milestone", sub: "recognition", start: null, end: null,
-          title_es: "Reconocimiento de graduados del condado Yuma", title_en: "Yuma County Graduate Recognition" }
+          title_es: "Reconocimiento de graduados del condado Maricopa · Opción 1", title_en: "Maricopa County Graduate Recognition · Option 1",
+          place: { name: "Alhambra Community Care Center", address: "5330 N. 23rd Ave., Phoenix, AZ 85015",
+                   map: "https://www.google.com/maps/search/?api=1&query=5330+N+23rd+Ave+Phoenix+AZ+85015" } },
+        { code: "RECY", kind: "milestone", sub: "recognition", start: "2026-12-15T21:15:00Z", end: "2026-12-15T22:15:00Z",
+          title_es: "Reconocimiento de graduados del condado Yuma", title_en: "Yuma County Graduate Recognition",
+          place: { name: "Gadsden School District Offices", address: "1350 E. Cesar Chavez Blvd., San Luis, AZ 85349",
+                   map: "https://www.google.com/maps/search/?api=1&query=1350+E+Cesar+Chavez+Blvd+San+Luis+AZ+85349" } },
+        { code: "RECM2", kind: "milestone", sub: "recognition", start: "2026-12-17T01:00:00Z", end: "2026-12-17T02:00:00Z",
+          title_es: "Reconocimiento de graduados del condado Maricopa · Opción 2", title_en: "Maricopa County Graduate Recognition · Option 2",
+          place: { name: "ALL In Education Offices – Industrious", address: "2801 E. Camelback Rd., Suite 200, Phoenix, AZ 85016",
+                   map: "https://www.google.com/maps/search/?api=1&query=2801+E+Camelback+Rd+Suite+200+Phoenix+AZ+85016" } }
       ]
     },
     SP27: {
