@@ -1,8 +1,8 @@
 /* GENERATED FILE — do not edit by hand.
-   Source: Airtable · PEA Resource List (Resources and Groups tables, Published rows only).
+   Source: Airtable · PEA Resource List (Resources, Groups and Leadership Opportunities tables, Published rows only).
    Edit resources in Airtable, then run the "Sync resources from Airtable" workflow (or
    node maintenance/scripts/sync-resources.js); the change arrives as a pull request.
-   The merge at the end copies these lists into PEA_FACTS (modules, events, communityResources),
+   The merge at the end copies these lists into PEA_FACTS (modules, events, communityResources, leadershipOpportunities),
    so the class cards and Materiales y recursos read them exactly as they read facts.js before v0.24.0. */
 window.PEA_RESOURCES = {
   "modules": {
@@ -1778,6 +1778,13 @@ window.PEA_RESOURCES = {
               "type": "resource",
               "title_en": "Find Your Parent Center: help for children with disabilities or learning difficulties",
               "en": "https://www.parentcenterhub.org/find-your-center"
+            },
+            {
+              "type": "resource",
+              "title_es": "Tutoría gratis en línea de lectura y matemáticas: inscriba a su hijo o hija (Learn To Be)",
+              "title_en": "Free online reading and math tutoring: sign up your child (Learn To Be)",
+              "es": "https://www.learntobe.org/enroll?locale=es",
+              "en": "https://www.learntobe.org/enroll?locale=en"
             }
           ]
         },
@@ -1951,6 +1958,13 @@ window.PEA_RESOURCES = {
               "title_en": "Math: lessons and practice by topic and course (Khan Academy)",
               "es": "https://es.khanacademy.org/math",
               "en": "https://www.khanacademy.org/math"
+            },
+            {
+              "type": "resource",
+              "title_es": "Tutoría gratis en línea de lectura y matemáticas: inscriba a su hijo o hija (Learn To Be)",
+              "title_en": "Free online reading and math tutoring: sign up your child (Learn To Be)",
+              "es": "https://www.learntobe.org/enroll?locale=es",
+              "en": "https://www.learntobe.org/enroll?locale=en"
             }
           ]
         },
@@ -2198,7 +2212,8 @@ window.PEA_RESOURCES = {
       "es": "https://www.commonsense.org/education/spanish-resources",
       "en": "https://www.commonsense.org/education/family-resources"
     }
-  ]
+  ],
+  "leadership": []
 };
 
 (function (F, R) {
@@ -2218,4 +2233,5 @@ window.PEA_RESOURCES = {
     });
   });
   F.communityResources = R.community || [];
+  F.leadershipOpportunities = R.leadership || [];
 })(window.PEA_FACTS, window.PEA_RESOURCES);
